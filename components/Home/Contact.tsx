@@ -9,6 +9,8 @@ export default function Contact() {
   const emailAddress = 'web.premraj@gmail.com';
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -22,14 +24,39 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.email || !formData.message) return;
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
+
+    setSubmitting(true);
+    setErrorMessage('');
+
+    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send inquiry. Please try again.');
+      }
+
+      setFormSubmitted(true);
       setFormData({ name: '', email: '', projectType: 'AI SaaS', message: '' });
-    }, 4000);
+    } catch (err: unknown) {
+      const errorMsg =
+        err instanceof Error ? err.message : 'Something went wrong. Please try again later.';
+      setErrorMessage(errorMsg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -141,15 +168,31 @@ export default function Contact() {
           >
             <h3 className="text-base font-bold text-white sm:text-lg">Send a Direct Message</h3>
 
+            {errorMessage && (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+                {errorMessage}
+              </div>
+            )}
+
             {formSubmitted ? (
               <div className="flex flex-col items-center justify-center py-8 text-center">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
                   <FiCheck size={24} />
                 </div>
-                <h4 className="mt-3 text-base font-bold text-white">Message Received!</h4>
-                <p className="mt-1 text-xs text-neutral-300">
-                  Thanks for reaching out! Prem will reply to your email shortly.
+                <h4 className="mt-3 text-base font-bold text-white">Inquiry Received!</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">
+                  An automated thank-you email has been dispatched to your address.
                 </p>
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-400">
+                  <span>We will message you shortly!</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFormSubmitted(false)}
+                  className="mt-4 text-xs font-semibold text-orange-400 hover:underline"
+                >
+                  Send another inquiry
+                </button>
               </div>
             ) : (
               <>
@@ -231,10 +274,11 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-5 py-3 text-xs font-bold text-white transition-all hover:bg-orange-500 hover:text-black active:scale-95"
+                  disabled={submitting}
+                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-5 py-3 text-xs font-bold text-white transition-all hover:bg-orange-500 hover:text-black active:scale-95 disabled:pointer-events-none disabled:opacity-50"
                 >
-                  <FiSend size={14} />
-                  <span>Submit Inquiry</span>
+                  <FiSend size={14} className={submitting ? 'animate-pulse' : ''} />
+                  <span>{submitting ? 'Submitting & Dispatching Email...' : 'Submit Inquiry'}</span>
                 </button>
               </>
             )}
