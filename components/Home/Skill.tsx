@@ -1,17 +1,16 @@
 'use client';
 
+import Show_Yo from '@/public/images/Show_Yo.png';
+import { AnimatePresence, motion } from 'framer-motion';
+import Image from 'next/image';
 import type { HTMLAttributes, ReactNode, RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { IoClose, IoExpandOutline } from 'react-icons/io5';
-import Image from 'next/image';
-import Show_Yo from '@/public/images/Show_Yo.png';
 
 import BackendArchitecture from '../illustration/backend-architecture';
-import FrontendIllustration from '../illustration/responsive';
-import DataAndPerformance from '../illustration/data-and-performance';
 import CloudAndDevOps from '../illustration/cloud-and-devops';
 import IntegrationsIllustration from '../illustration/integrations';
+import FrontendIllustration from '../illustration/responsive';
 
 // --- Animation Hook ---
 const useInView = (options = {}): [RefObject<HTMLDivElement | null>, boolean] => {
@@ -157,17 +156,6 @@ const roles: Role[] = [
     ),
   },
   {
-    id: 'data',
-    title: 'Data & Performance',
-    description: 'Structuring data so it loads instantly and scales as you grow.',
-    stack: 'SQL, NoSQL, Redis, Caching',
-    screen: (
-      <div className="absolute inset-0 flex w-full items-center justify-center transition-all duration-500">
-        <DataAndPerformance />
-      </div>
-    ),
-  },
-  {
     id: 'cloud',
     title: 'Cloud & DevOps',
     description: 'Ensuring your website stays online, secure, and runs smoothly 24/7.',
@@ -230,7 +218,7 @@ export default function ModernSkills() {
             <Image
               src={Show_Yo}
               alt="Prem Raj Architecture & Tech Stack"
-              className="h-6 w-6 rounded-full border border-white/10 object-cover"
+              className="h-6 w-6 rounded-full object-cover"
             />
             <span className="text-xs font-semibold tracking-wider text-orange-400 uppercase">
               Skills & Architecture
@@ -249,7 +237,7 @@ export default function ModernSkills() {
           {roles.map((role: Role, index) => (
             <AnimatedDiv
               key={role.id}
-              className="group relative container flex flex-col gap-4 overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6"
+              className="group relative container flex flex-col gap-4 overflow-hidden rounded-3xl bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.07] sm:p-6"
               delay={index * 50}
             >
               <div className="flex flex-col gap-2 overflow-hidden">
@@ -260,7 +248,7 @@ export default function ModernSkills() {
                   title={`Click to expand ${role.title} Architecture`}
                 >
                   {/* Expand Hint Overlay */}
-                  <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full border border-neutral-700/80 bg-neutral-900/80 px-2.5 py-1 text-[11px] font-medium text-neutral-300 backdrop-blur-md transition-all group-hover/canvas:border-neutral-400 group-hover/canvas:bg-neutral-800 group-hover/canvas:text-white">
+                  <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-neutral-900/80 px-2.5 py-1 text-[11px] font-medium text-neutral-300 backdrop-blur-md transition-all group-hover/canvas:bg-neutral-800 group-hover/canvas:text-white">
                     <IoExpandOutline size={12} />
                     <span>Expand</span>
                   </div>
@@ -278,7 +266,7 @@ export default function ModernSkills() {
                   {role.stack.split(',').map((tech, idx) => (
                     <span
                       key={idx}
-                      className="rounded-md border border-neutral-800 bg-neutral-900/90 px-2.5 py-1 text-xs font-medium text-neutral-300"
+                      className="rounded-md bg-white/5 px-2.5 py-1 text-xs font-medium text-neutral-300"
                     >
                       {tech.trim()}
                     </span>
@@ -303,7 +291,7 @@ export default function ModernSkills() {
             {/* Close Button Floating in Top Right */}
             <button
               onClick={() => setSelectedRole(null)}
-              className="absolute top-6 right-6 z-50 flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-neutral-900/90 px-3.5 py-1.5 font-mono text-xs text-neutral-200 shadow-xl backdrop-blur-md transition-colors hover:bg-white/20 hover:text-white"
+              className="absolute top-6 right-6 z-50 flex cursor-pointer items-center gap-1.5 rounded-full bg-neutral-900/90 px-3.5 py-1.5 font-mono text-xs text-neutral-200 shadow-xl backdrop-blur-md transition-colors hover:bg-white/20 hover:text-white"
               aria-label="Close Fullscreen View"
             >
               <IoClose size={18} />

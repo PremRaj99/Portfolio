@@ -1,7 +1,6 @@
 'use client';
 
 import Contact from './Contact';
-import Experience from './Experience';
 import Hero from './Hero';
 import Project from './Project';
 import Skill from './Skill';
@@ -17,9 +16,9 @@ export default function Home() {
   };
 
   return (
-    <div className="container max-w-6xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
+    <div className="container mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-8 lg:px-8">
       {/* Top Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 pb-6 sm:pt-4 sm:pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 py-2.5 sm:py-4 md:border-0">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-white/10 shadow-sm sm:h-10 sm:w-10">
             <Image
@@ -46,9 +45,9 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="space-y-12 sm:space-y-20 lg:space-y-28">
+      {/* Main Sections Stack with Optimized Mobile Spacing */}
+      <div className="space-y-10 pt-2 sm:space-y-16 sm:pt-4 lg:space-y-24">
         <Hero />
-        <Experience />
         <Project />
         <Skill />
         <div id="contact" className="scroll-mt-10">
@@ -56,7 +55,7 @@ export default function Home() {
         </div>
       </div>
 
-      <footer className="mt-16 space-y-1 border-t border-white/10 py-6 text-center text-xs text-neutral-400 sm:mt-24 sm:py-8">
+      <footer className="mt-12 space-y-1 border-t border-white/10 py-6 text-center text-xs text-neutral-400 sm:mt-20 sm:py-8">
         <p>© {new Date().getFullYear()} Prem Raj. All rights reserved.</p>
         <p>Built with Next.js, React, and Tailwind CSS.</p>
       </footer>

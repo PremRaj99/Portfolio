@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
-import { FiGithub, FiMail, FiCopy, FiCheck, FiSend } from 'react-icons/fi';
-import Card from '../common/Card';
+import { FiCheck, FiCopy, FiGithub, FiMail, FiSend } from 'react-icons/fi';
 
 export default function Contact() {
   const emailAddress = 'web.premraj@gmail.com';
@@ -60,10 +59,8 @@ export default function Contact() {
   };
 
   return (
-    <Card className="relative overflow-hidden border border-orange-500/30 bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-6 sm:p-10 lg:p-12">
+    <div className="relative">
       {/* Background Ambient Glow Accent */}
-      <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
 
       <div className="relative z-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
         {/* Left Column: Context & Direct Contact Shortcuts */}
@@ -126,7 +123,9 @@ export default function Contact() {
           </div>
 
           {/* Quick Communication Channels */}
-          <div className="mt-6 flex items-center gap-3">
+          <div className="relative mt-6 flex items-center gap-3">
+            <div className="pointer-events-none absolute -bottom-6 -left-2 h-40 w-40 rounded-full bg-emerald-500/10 blur-2xl" />
+
             <a
               href="https://wa.me/916200103129"
               target="_blank"
@@ -164,7 +163,7 @@ export default function Contact() {
         <div className="flex w-full flex-col lg:w-6/12">
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-black/40 p-5 backdrop-blur-md sm:p-6"
+            className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md"
           >
             <h3 className="text-base font-bold text-white sm:text-lg">Send a Direct Message</h3>
 
@@ -285,6 +284,6 @@ export default function Contact() {
           </form>
         </div>
       </div>
-    </Card>
+    </div>
   );
 }
