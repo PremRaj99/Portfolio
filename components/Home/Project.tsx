@@ -49,6 +49,17 @@ const projects: ProjectItem[] = [
     github: 'https://github.com/PremRaj99/Yogalife-Kolkata',
     demo: 'https://www.yogalifekolkata.com/',
     tags: ['Next.js', 'React', 'ISR Rendering', 'Payment Gateways', 'Tailwind CSS'],
+    featured: false,
+  },
+  {
+    id: 'schoolerp',
+    title: 'School ERP — Institutional Management System',
+    description:
+      'A comprehensive mono-repo School ERP system built for organizations, featuring Attendance Management, Fee Management, Academic Management, Exam Management, and Result Declaration — all from a unified admin dashboard with role-based access for admins, teachers, students, and parents.',
+    image: '/projects/schoolerp.jpg',
+    github: 'https://github.com/PremRaj99/School-ERP',
+    demo: 'https://erp.premraj.online/',
+    tags: ['Mono Repo', 'MERN Stack', 'RBAC', 'ERP System', 'TypeScript'],
     featured: true,
   },
   {
