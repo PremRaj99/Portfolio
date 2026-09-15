@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { FiCheck, FiCopy, FiGithub, FiMail, FiSend } from 'react-icons/fi';
 
 export default function Contact() {
@@ -155,6 +156,16 @@ export default function Contact() {
               className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-neutral-300 transition-all hover:border-white/20 hover:bg-white/10 hover:text-white"
             >
               <FaLinkedinIn size={16} />
+            </a>
+
+            <a
+              href="https://x.com/PremRaj0009"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X Profile"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-neutral-300 transition-all hover:border-white/20 hover:bg-white/10 hover:text-white"
+            >
+              <FaXTwitter size={16} />
             </a>
           </div>
         </div>

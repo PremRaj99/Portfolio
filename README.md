@@ -101,6 +101,7 @@ A production-ready, ultra-responsive, and modern developer portfolio built with 
 
 - **GitHub**: [@PremRaj99](https://github.com/PremRaj99)
 - **LinkedIn**: [Prem Raj](https://www.linkedin.com/in/prem-raj99)
+- **X (Twitter)**: [@PremRaj0009](https://x.com/PremRaj0009)
 - **WhatsApp**: [+91 6200103129](https://wa.me/916200103129)
 
 ---

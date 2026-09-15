@@ -4,6 +4,7 @@ import Show_Yo from '@/public/images/Show_Yo.png';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { FaLinkedinIn, FaRocket, FaShieldAlt, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { FiCheckCircle, FiGithub } from 'react-icons/fi';
 import HeroImageCard from './HeroImageCard';
 
@@ -64,6 +65,15 @@ export default function Hero() {
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
               >
                 <FaLinkedinIn className="text-base sm:text-lg" />
+              </a>
+              <a
+                href="https://x.com/PremRaj0009"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X Profile"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
+              >
+                <FaXTwitter className="text-base sm:text-lg" />
               </a>
 
               {/* WhatsApp Button with Subtle Green Beam */}

@@ -85,7 +85,11 @@ const jsonLd = {
   name: 'Prem Raj',
   jobTitle: 'Full Stack Developer & AI SaaS Architect',
   url: 'https://www.premraj.online',
-  sameAs: ['https://github.com/PremRaj99', 'https://www.linkedin.com/in/prem-raj99'],
+  sameAs: [
+    'https://github.com/PremRaj99',
+    'https://www.linkedin.com/in/prem-raj99',
+    'https://x.com/PremRaj0009',
+  ],
   knowsAbout: [
     'Next.js',
     'React',
