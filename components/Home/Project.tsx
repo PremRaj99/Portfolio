@@ -24,8 +24,8 @@ const projects: ProjectItem[] = [
     description:
       'Multi-tenant healthcare SaaS engineered for patient management and recovery tracking. Designed database isolation and indexed MongoDB query pipelines to reduce response latencies down to <50ms for practitioner analytics.',
     image: '/projects/physiobuddies.png',
-    github: 'https://github.com/PremRaj99/physiobuddies-frontend',
-    demo: 'https://physiobuddies-frontend.vercel.app',
+    github: 'https://github.com/PremRaj99/PhysioBuddies-Monorepo',
+    demo: 'https://physiobuddies.in',
     tags: ['MERN Stack', 'TypeScript', 'MongoDB Indexing', 'Multi-Tenant', 'Express'],
     featured: true,
   },
@@ -80,7 +80,6 @@ const projects: ProjectItem[] = [
       'Implemented peer-to-peer WebRTC mesh routing paired with Socket.io signaling servers on a Node.js microservices architecture, maintaining sub-100ms video frame synchronization.',
     image: '/projects/videocall.png',
     github: 'https://github.com/PremRaj99/Web-RTC-Video-Call',
-    demo: 'https://video.premraj.online',
     tags: ['WebRTC', 'Socket.io', 'Node.js', 'Microservices', 'React'],
     featured: false,
   },
