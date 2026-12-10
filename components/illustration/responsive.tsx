@@ -469,7 +469,12 @@ export default function FrontendEngineeringIllustration() {
               'flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-md transition-colors duration-200 hover:bg-white/10',
               device === d.type && 'border-white/30 bg-white/20 text-white',
             )}
-            onClick={() => setDevice(d.type)}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              // Don't also open the full-screen view of the card.
+              e.stopPropagation();
+              setDevice(d.type);
+            }}
           >
             <d.svg />
           </button>

@@ -107,6 +107,23 @@ type FloatingParticleProps = {
   y: number;
 };
 
+// Fixed pseudo-random values (seeded), so the server and the browser render the same
+// particles. Math.random() during render caused a hydration mismatch.
+const PARTICLES = (() => {
+  let seed = 7;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return Array.from({ length: 20 }, () => ({
+    size: round(rand() * 6 + 3),
+    duration: Math.round(rand() * 3000 + 2000),
+    x: round(rand() * 100),
+    y: round(rand() * 100),
+  }));
+})();
+
 const FloatingParticle = ({ delay, size, duration, x, y }: FloatingParticleProps) => {
   return (
     <div
@@ -197,15 +214,8 @@ export default function ModernSkills() {
   return (
     <div className="relative overflow-hidden text-white">
       {/* Floating Particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
-        <FloatingParticle
-          key={i}
-          delay={i * 200}
-          size={Math.random() * 6 + 3}
-          duration={Math.random() * 3000 + 2000}
-          x={Math.random() * 100}
-          y={Math.random() * 100}
-        />
+      {PARTICLES.map((p, i) => (
+        <FloatingParticle key={i} delay={i * 200} {...p} />
       ))}
 
       <div className="relative z-10 mx-auto max-w-5xl">
