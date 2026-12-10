@@ -1,250 +1,140 @@
 'use client';
 
-import { cn } from '@/utils/cn';
-import { easeInOut } from 'motion';
-import { motion } from 'motion/react';
-import React, { useEffect, useRef, useState } from 'react';
-import { FaAws, FaDocker, FaGithub, FaShieldAlt, FaCheckCircle } from 'react-icons/fa';
-import { SiVercel, SiKubernetes, SiTerraform, SiNginx } from 'react-icons/si';
-import { IoPulse } from 'react-icons/io5';
+import { Rocket, TrendingUp, Undo2 } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
+import type { ReactNode } from 'react';
+import { useMemo } from 'react';
 
-// --- Global Config ---
-const BASE_WIDTH = 900;
+import { EDGES, LAYOUTS, STAGE_SIZES } from './cloud-arch/layouts';
+import { CompactNode, NODE_META, ServiceCard } from './cloud-arch/nodes';
+import type { NodeId, ScenarioId } from './cloud-arch/scenarios';
+import { SCENARIOS, SCENARIO_ORDER, snapshotAt } from './cloud-arch/scenarios';
+import { CaptionBox, Packet, TONE_HEX, Wires, hopPoints } from './shared/diagram';
+import { EventLog, MiniEventLog } from './shared/event-log';
+import ScenarioToolbar from './shared/scenario-toolbar';
+import { StageCanvas, useScaledStage } from './shared/use-scaled-stage';
+import { useStory } from './shared/use-story';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
+/**
+ * Cloud & DevOps: "From git push to live, without downtime".
+ * A commit goes through the CI pipeline into a Docker image, rolls out to Kubernetes as a
+ * canary, and monitoring decides whether it stays. Other scenarios: a sale-day traffic spike
+ * handled by the autoscaler, and a bad release rolled back automatically.
+ */
+
+const NODE_IDS: NodeId[] = ['terminal', 'ci', 'cluster', 'users', 'monitor'];
+
+const SCENARIO_ICON: Record<ScenarioId, (cls: string) => ReactNode> = {
+  deploy: (c) => <Rocket className={c} />,
+  spike: (c) => <TrendingUp className={c} />,
+  rollback: (c) => <Undo2 className={c} />,
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: easeInOut },
-  },
-};
-
-// --- Clean Bold Node with Softened Contrast ---
-const BoldNode = ({
-  title,
-  subtitle,
-  children,
-  className,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.06, y: -2 }}
-      transition={{ duration: 0.2 }}
-      className={cn(
-        'group flex cursor-pointer flex-col items-center justify-center text-center transition-all',
-        className,
-      )}
-    >
-      {/* Icon Container */}
-      <div className="flex items-center justify-center p-1 opacity-90 transition-transform group-hover:scale-105 group-hover:opacity-100">
-        {children}
-      </div>
-
-      {/* Title */}
-      <span className="mt-2 text-sm font-extrabold tracking-wider text-neutral-200">{title}</span>
-
-      {/* Subtitle */}
-      {subtitle && (
-        <span className="mt-0.5 font-mono text-[11px] font-semibold text-neutral-400/80">
-          {subtitle}
-        </span>
-      )}
-    </motion.div>
-  );
-};
-
-// --- Stage Column ---
-const StageColumn = ({
-  title,
-  children,
-  className,
-}: {
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <motion.div
-      variants={itemVariants}
-      className={cn('flex flex-col items-center gap-7', className)}
-    >
-      {/* Stage Header Label */}
-      <div className="text-xs font-extrabold tracking-widest text-neutral-400/80 uppercase">
-        {title}
-      </div>
-
-      {/* Stage Items */}
-      <div className="flex flex-col items-center gap-7">{children}</div>
-    </motion.div>
-  );
-};
+const OPTIONS = SCENARIO_ORDER.map((id) => ({
+  id,
+  label: SCENARIOS[id].label,
+  shortLabel: SCENARIOS[id].short,
+  icon: SCENARIO_ICON[id]('size-3.5'),
+}));
 
 export default function CloudAndDevOps() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const { rootRef, areaRef, mode, size, scale, inView, reducedMotion } =
+    useScaledStage(STAGE_SIZES);
+  const { scenarioId, select, shownIdx } = useStory({
+    scenarios: SCENARIOS,
+    order: SCENARIO_ORDER,
+    mode,
+    inView,
+    reducedMotion,
+  });
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      const parentWidth = containerRef.current.offsetWidth;
-      const newScale = Math.min(parentWidth / BASE_WIDTH, 1);
-      setScale(newScale);
-    };
+  const scenario = SCENARIOS[scenarioId];
+  const snap = useMemo(() => snapshotAt(scenario, shownIdx), [scenario, shownIdx]);
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const layout = LAYOUTS[mode];
+  const step = snap.step;
+  const activeSet = new Set<NodeId>(step.active ?? []);
+
+  const hop = !reducedMotion && step.hop ? step.hop : undefined;
+  const lastNode = hop?.[hop.length - 1];
+  const packetColor = step.payloadTone
+    ? TONE_HEX[step.payloadTone]
+    : lastNode
+      ? NODE_META[lastNode].color
+      : '#fb923c';
 
   return (
-    <div
-      ref={containerRef}
-      className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-transparent"
-      style={{ height: `${BASE_WIDTH * 0.5 * scale}px`, minHeight: '300px' }}
-    >
-      {/* Scaled Canvas */}
-      <div
-        style={{
-          width: `${BASE_WIDTH}px`,
-          transform: `scale(${scale})`,
-          transformOrigin: 'center center',
-          flexShrink: 0,
-        }}
-        className="mx-auto flex items-center justify-center px-4"
-      >
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative z-10 flex w-full items-center justify-between gap-0 font-sans"
-        >
-          {/* STAGE 1: SOURCE & IAC */}
-          <StageColumn title="Source & IaC">
-            <BoldNode title="Git Push" subtitle="GitHub Actions">
-              <FaGithub size={44} className="text-white" />
-            </BoldNode>
+    <div ref={rootRef} className="relative flex h-full w-full flex-col select-none">
+      <p className="sr-only">
+        Animated diagram of a deployment pipeline. A git push runs tests and builds a Docker image,
+        which rolls out to Kubernetes as a canary while monitoring watches error rates. Other
+        scenarios show the autoscaler adding pods during a traffic spike and an automatic rollback
+        when a release causes errors.
+      </p>
 
-            <BoldNode title="Terraform" subtitle="Infra as Code">
-              <SiTerraform size={38} className="text-purple-400/90" />
-            </BoldNode>
-          </StageColumn>
+      {mode !== 'compact' && (
+        <ScenarioToolbar
+          options={OPTIONS}
+          value={scenarioId}
+          onChange={select}
+          dense={mode === 'portrait'}
+        />
+      )}
 
-          <ConnectionLines pulseColor="stroke-cyan-500/50" />
+      <div ref={areaRef} className="relative min-h-0 w-full flex-1">
+        <StageCanvas size={size} scale={scale}>
+          <Wires rects={layout.nodes} edges={EDGES} size={size} hop={hop} color={packetColor} />
 
-          {/* STAGE 2: CI/CD PIPELINE */}
-          <StageColumn title="CI/CD Engine">
-            <BoldNode title="Docker" subtitle="OCI Image Build">
-              <FaDocker size={44} className="text-orange-400/90" />
-            </BoldNode>
+          {NODE_IDS.map((id) => {
+            const props = {
+              id,
+              rect: layout.nodes[id],
+              snap,
+              scenario,
+              active: activeSet.has(id),
+            };
+            return mode === 'compact' ? (
+              <CompactNode key={id} {...props} />
+            ) : (
+              <ServiceCard key={id} {...props} />
+            );
+          })}
 
-            <BoldNode title="Automated Test" subtitle="148/148 Passed">
-              <FaCheckCircle size={38} className="text-emerald-400/90" />
-            </BoldNode>
-          </StageColumn>
+          <AnimatePresence>
+            {hop && step.payload && (
+              <Packet
+                key={`${scenarioId}-${shownIdx}-${mode}`}
+                points={hopPoints(layout.nodes, hop)}
+                duration={(step.dur * 0.75) / 1000}
+                label={step.payload}
+                color={packetColor}
+              />
+            )}
+          </AnimatePresence>
 
-          <ConnectionLines pulseColor="stroke-purple-500/50" />
+          {mode === 'full' && layout.log && (
+            <EventLog
+              rect={layout.log}
+              log={snap.log}
+              caption={step.caption}
+              sources="ci · k8s · alerts"
+            />
+          )}
+          {mode === 'portrait' && layout.log && <MiniEventLog rect={layout.log} log={snap.log} />}
 
-          {/* STAGE 3: INGRESS & SECURITY */}
-          <StageColumn title="Edge & Security">
-            <BoldNode title="Cloudflare WAF" subtitle="DDoS Protection">
-              <FaShieldAlt size={40} className="text-amber-400/90" />
-            </BoldNode>
-
-            <BoldNode title="NGINX Ingress" subtitle="TLS 1.3 SSL">
-              <SiNginx size={38} className="text-emerald-400/90" />
-            </BoldNode>
-          </StageColumn>
-
-          <ConnectionLines pulseColor="stroke-emerald-500/50" />
-
-          {/* STAGE 4: CLOUD MESH & OPS */}
-          <StageColumn title="Cloud & Ops">
-            <BoldNode title="AWS EKS" subtitle="K8s Cluster">
-              <div className="flex items-center gap-2.5">
-                <FaAws size={34} className="text-amber-400/90" />
-                <SiKubernetes size={28} className="text-indigo-400/90" />
-              </div>
-            </BoldNode>
-
-            <BoldNode title="Vercel Edge" subtitle="Global CDN">
-              <SiVercel size={30} className="text-white" />
-            </BoldNode>
-
-            <BoldNode title="Prometheus" subtitle="99.99% SLA">
-              <IoPulse size={34} className="animate-pulse text-emerald-400/90" />
-            </BoldNode>
-          </StageColumn>
-        </motion.div>
+          {layout.caption && (
+            <CaptionBox
+              rect={layout.caption}
+              icon={SCENARIO_ICON[scenarioId]('size-3')}
+              label={scenario.label}
+              caption={step.caption}
+              step={shownIdx}
+              steps={scenario.steps.length}
+              large={mode === 'portrait'}
+            />
+          )}
+        </StageCanvas>
       </div>
     </div>
-  );
-}
-
-// --- Connection Wires ---
-
-function ConnectionLines({ pulseColor = 'stroke-cyan-500/50' }: { pulseColor?: string }) {
-  return (
-    <motion.div
-      variants={itemVariants}
-      className="relative flex h-64 w-20 min-w-20 items-center justify-center overflow-visible"
-    >
-      <svg
-        className="absolute h-full w-full overflow-visible"
-        viewBox="0 0 100 100"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Track Wires */}
-        <g className="stroke-neutral-800/80" strokeWidth="2">
-          <path d="M 0 25 H 35 Q 45 25 45 35 V 45 Q 45 50 55 50 H 100" />
-          <path d="M 0 50 H 100" />
-          <path d="M 0 75 H 35 Q 45 75 45 65 V 55 Q 45 50 55 50 H 100" />
-        </g>
-
-        {/* Energy Pulse Beams */}
-        <g className={pulseColor} strokeWidth="2.5" strokeLinecap="round">
-          <motion.path
-            d="M 0 25 H 35 Q 45 25 45 35 V 45 Q 45 50 55 50 H 100"
-            strokeDasharray="25 75"
-            animate={{ strokeDashoffset: [100, -100] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'linear', delay: 0.2 }}
-          />
-
-          <motion.path
-            d="M 0 50 H 100"
-            strokeDasharray="35 75"
-            animate={{ strokeDashoffset: [110, -110] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'linear', delay: 0.5 }}
-          />
-
-          <motion.path
-            d="M 0 75 H 35 Q 45 75 45 65 V 55 Q 45 50 55 50 H 100"
-            strokeDasharray="25 75"
-            animate={{ strokeDashoffset: [100, -100] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'linear', delay: 0.35 }}
-          />
-        </g>
-
-        {/* Anchor Dots */}
-        <circle cx="0" cy="25" r="2.5" className="fill-neutral-700" />
-        <circle cx="0" cy="50" r="2.5" className="fill-neutral-700" />
-        <circle cx="0" cy="75" r="2.5" className="fill-neutral-700" />
-        <circle cx="100" cy="50" r="3" className="fill-neutral-400" />
-      </svg>
-    </motion.div>
   );
 }

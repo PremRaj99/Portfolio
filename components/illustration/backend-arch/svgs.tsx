@@ -129,39 +129,6 @@ const ApiGatewayLogo = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const AuthLogo = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 48 48"
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-    fill="currentColor"
-    stroke="#f3f3f3"
-    strokeWidth="0"
-  >
-    <path d="M24,2S6,7.1,6,8V26.2c0,9.2,13.3,17.3,17,19.5a1.8,1.8,0,0,0,2,0c3.8-2.1,17-10.3,17-19.5V8C42,7.1,24,2,24,2Zm0,39.6a54,54,0,0,1-8.4-6.1A25.3,25.3,0,0,1,24,34a24.8,24.8,0,0,1,8.4,1.5A44.7,44.7,0,0,1,24,41.6ZM38,26.2c0,1.6-.8,3.7-2.6,6.1A30.9,30.9,0,0,0,24,30a30,30,0,0,0-11.3,2.3c-1.9-2.4-2.7-4.5-2.7-6.1V10.5c2.9-1.1,8.7-2.8,14-4.3,5.3,1.5,11.1,3.3,14,4.3Z"></path>
-    <path d="M24,14a4,4,0,1,1-4,4,4,4,0,0,1,4-4m0-4a8,8,0,1,0,8,8,8,8,0,0,0-8-8Z"></path>
-  </svg>
-);
-
-const UserLogo = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
-      stroke="#f3f3f3"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    ></path>
-    <path
-      d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z"
-      stroke="#f3f3f3"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    ></path>
-  </svg>
-);
-
 const PaymentLogo = ({ className }: { className?: string }) => (
   <svg
     viewBox="0 0 24 24"
@@ -216,8 +183,6 @@ export {
   RedisLogo,
   KafkaLogo,
   ApiGatewayLogo,
-  AuthLogo,
-  UserLogo,
   PaymentLogo,
   PostgresLogo,
   OrderLogo,
