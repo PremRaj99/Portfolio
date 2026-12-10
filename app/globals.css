@@ -5,7 +5,13 @@
   --font-mono: var(--font-geist-mono), monospace;
 }
 
+html {
+  color-scheme: dark;
+  background-color: #000;
+}
+
 body {
+  background-color: inherit;
   font-family:
     var(--font-geist-sans),
     system-ui,

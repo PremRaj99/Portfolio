@@ -7,6 +7,7 @@ import type { HTMLAttributes, ReactNode, RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { IoClose, IoExpandOutline } from 'react-icons/io5';
 
+import Tooltip from '../common/Tooltip';
 import BackendArchitecture from '../illustration/backend-architecture';
 import CloudAndDevOps from '../illustration/cloud-and-devops';
 import IntegrationsIllustration from '../illustration/integrations';
@@ -228,7 +229,10 @@ export default function ModernSkills() {
             Technical Stack & Skills
           </h2>
           <p className="mt-2 text-xs text-neutral-400 sm:text-sm">
-            Click on any diagram to view full screen
+            <span className="pointer-coarse:hidden">Click on any diagram to view full screen</span>
+            <span className="hidden pointer-coarse:inline">
+              Tap a diagram to expand. Press and hold to see its tooltip.
+            </span>
           </p>
         </AnimatedDiv>
 
@@ -242,19 +246,24 @@ export default function ModernSkills() {
             >
               <div className="flex flex-col gap-2 overflow-hidden">
                 {/* Architecture Canvas (Click to Pop Out Architecture) */}
-                <div
-                  onClick={() => setSelectedRole(role)}
-                  className="group/canvas relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl transition-all duration-300 sm:h-64 md:h-72"
-                  title={`Click to expand ${role.title} Architecture`}
-                >
-                  {/* Expand Hint Overlay */}
-                  <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 rounded-full bg-neutral-900/80 px-2.5 py-1 text-[11px] font-medium text-neutral-300 backdrop-blur-md transition-all group-hover/canvas:bg-neutral-800 group-hover/canvas:text-white">
-                    <IoExpandOutline size={12} />
-                    <span>Expand</span>
-                  </div>
+                <Tooltip text={`View ${role.title} full screen`} touchTrigger="hold">
+                  <div
+                    onClick={() => setSelectedRole(role)}
+                    className="group/canvas relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl transition-all duration-300 sm:h-64 md:h-72"
+                  >
+                    {/* Expand Hint Overlay */}
+                    <button
+                      type="button"
+                      aria-label={`Expand ${role.title}`}
+                      className="absolute top-3 right-3 z-20 flex cursor-pointer items-center gap-1.5 rounded-full bg-neutral-900/80 px-2.5 py-1 text-[11px] font-medium text-neutral-300 backdrop-blur-md transition-all group-hover/canvas:bg-neutral-800 group-hover/canvas:text-white focus-visible:outline-2 focus-visible:outline-orange-400"
+                    >
+                      <IoExpandOutline size={12} />
+                      <span>Expand</span>
+                    </button>
 
-                  {role.screen}
-                </div>
+                    {role.screen}
+                  </div>
+                </Tooltip>
 
                 <h3 className="mt-2 text-xl font-bold">{role.title}</h3>
                 <p className="mb-2 text-xs leading-relaxed text-neutral-400 sm:text-sm">

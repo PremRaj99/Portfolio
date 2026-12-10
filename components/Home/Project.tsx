@@ -5,13 +5,15 @@ import Image from 'next/image';
 import { FiGithub, FiExternalLink, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import Show_Feast from '@/public/images/Show_Feast.png';
+import Tooltip from '../common/Tooltip';
 
 type ProjectItem = {
   id: string;
   title: string;
   description: string;
   image: string;
-  github: string;
+  showcase?: boolean;
+  github?: string;
   demo?: string;
   tags: string[];
   featured?: boolean;
@@ -19,25 +21,37 @@ type ProjectItem = {
 
 const projects: ProjectItem[] = [
   {
+    id: 'strat-ai',
+    title: 'Strat AI — Crypto Market Research Terminal',
+    description:
+      'An AI-powered research terminal for crypto markets. It combines real-time charts, market scanning, and pre-trade analysis with live monitoring of trade setups.',
+    image: '/projects/strat-ai-showcase.webp',
+    showcase: true,
+    demo: 'https://stratai.live',
+    tags: ['AI Analysis', 'Real-Time Market Data', 'TradingView'],
+    featured: true,
+  },
+  {
     id: 'physiobuddies',
     title: 'PhysioBuddies — Healthcare SaaS Platform',
     description:
       'Multi-tenant healthcare SaaS engineered for patient management and recovery tracking. Designed database isolation and indexed MongoDB query pipelines to reduce response latencies down to <50ms for practitioner analytics.',
-    image: '/projects/physiobuddies.png',
+    image: '/projects/physiobuddies-showcase.webp',
+    showcase: true,
     github: 'https://github.com/PremRaj99/PhysioBuddies-Monorepo',
     demo: 'https://physiobuddies.in',
     tags: ['MERN Stack', 'TypeScript', 'MongoDB Indexing', 'Multi-Tenant', 'Express'],
     featured: true,
   },
   {
-    id: 'chess',
-    title: 'Real-Time Multiplayer Chess Platform',
+    id: 'deera-games',
+    title: 'Deera Games — Game Top-Up Store',
     description:
-      'Built a real-time state synchronization engine over WebSockets handling chess move validation, live clocks, and pub/sub match updates with sub-50ms latency and zero re-render flickering.',
-    image: '/projects/chess.png',
-    github: 'https://github.com/PremRaj99/chess-fronend',
-    demo: 'https://chess.premraj.online',
-    tags: ['React', 'WebSockets', 'Pub/Sub', 'Node.js', 'TypeScript'],
+      'An e-commerce storefront for buying in-game credits and digital vouchers for titles such as Mobile Legends and PUBG Mobile.',
+    image: '/projects/deera-games-banner-showcase.webp',
+    showcase: true,
+    demo: 'https://deeragames.in',
+    tags: ['React', 'Node.js', 'E-Commerce', 'Game Top-Ups'],
     featured: true,
   },
   {
@@ -45,10 +59,22 @@ const projects: ProjectItem[] = [
     title: 'YogaLife Kolkata — Booking & Storefront',
     description:
       'High-converting studio storefront built with Next.js SSG/ISR, integrated with Razorpay/Stripe APIs and automated scheduling. Optimized asset prefetching to achieve sub-second page loads.',
-    image: '/projects/yogalife.png',
+    image: '/projects/yogalife-studio-showcase.webp',
+    showcase: true,
     github: 'https://github.com/PremRaj99/Yogalife-Kolkata',
-    demo: 'https://www.yogalifekolkata.com/',
+    demo: 'https://yogalifekolkata.com/',
     tags: ['Next.js', 'React', 'ISR Rendering', 'Payment Gateways', 'Tailwind CSS'],
+    featured: false,
+  },
+  {
+    id: 'naya-savera-parivar',
+    title: 'Naya Savera Parivar — Trust Management Website',
+    description:
+      'A bilingual website and management portal for a charitable trust. Visitors can explore notices and events in English or Hindi, while administrators manage donation receipts, cash and bank records, and monthly reports.',
+    image: '/projects/naya-savera-parivar-showcase.webp',
+    showcase: true,
+    demo: 'https://nsp.premraj.online',
+    tags: ['Next.js', 'Supabase', 'Bilingual', 'Trust Accounting'],
     featured: false,
   },
   {
@@ -56,21 +82,11 @@ const projects: ProjectItem[] = [
     title: 'School ERP — Institutional Management System',
     description:
       'A comprehensive mono-repo School ERP system built for organizations, featuring Attendance Management, Fee Management, Academic Management, Exam Management, and Result Declaration — all from a unified admin dashboard with role-based access for admins, teachers, students, and parents.',
-    image: '/projects/schoolerp.jpg',
+    image: '/projects/schoolerp-showcase.webp',
+    showcase: true,
     github: 'https://github.com/PremRaj99/School-ERP',
     demo: 'https://erp.premraj.online/',
     tags: ['Mono Repo', 'MERN Stack', 'RBAC', 'ERP System', 'TypeScript'],
-    featured: true,
-  },
-  {
-    id: 'statai',
-    title: 'AI Music & Mood Classification SaaS',
-    description:
-      'Built an asynchronous Python ML inference pipeline to analyze audio frequency spectrums for mood categorization, delivering results via high-throughput REST APIs and real-time visualization dashboards.',
-    image:
-      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80',
-    github: 'https://github.com/PremRaj99/AI-Music-Mood-Classification',
-    tags: ['Python ML', 'Async Pipelines', 'Next.js', 'TypeScript', 'REST API'],
     featured: false,
   },
   {
@@ -84,38 +100,14 @@ const projects: ProjectItem[] = [
     featured: false,
   },
   {
-    id: 'snake',
-    title: 'Arcade Canvas Snake Game',
-    description:
-      'Optimized a 60 FPS HTML5 Canvas rendering loop with input buffering and state-persistence in React & Vite, guaranteeing zero input latency across desktop and mobile devices.',
-    image: '/projects/snake.png',
-    github: 'https://github.com/PremRaj99/snake-game',
-    demo: 'https://snake.premraj.online',
-    tags: ['React', 'Vite', 'TypeScript', '60 FPS Canvas', 'State Sync'],
-    featured: false,
-  },
-  {
     id: 'emerginet',
     title: 'EmergiNet — Emergency Dispatch System',
     description:
       'Designed a real-time emergency dispatch engine leveraging MongoDB GeoJSON spatial indexing to calculate dynamic proximity matches between drivers and repair providers within seconds.',
-    image:
-      'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop&q=80',
+    image: '/projects/emerginet-showcase.webp',
+    showcase: true,
     github: 'https://github.com/PremRaj99/EmergiNet-Frontend',
-    demo: 'https://emergi-net-frontend.vercel.app',
     tags: ['React', 'Node.js', 'GeoJSON Indexing', 'MongoDB', 'REST API'],
-    featured: false,
-  },
-  {
-    id: 'cyberhunter',
-    title: 'Cyber Hunter — Event & Member Portal',
-    description:
-      'Architected a high-concurrency event registration and team management portal handling 1,000+ applicant submissions with role-based access control (RBAC).',
-    image:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80',
-    github: 'https://github.com/PremRaj99/Cyber-Hunter-Club-Registration',
-    demo: 'https://cyber-hunter-club-registration.vercel.app',
-    tags: ['React', 'Node.js', 'RBAC Security', 'Tailwind CSS', 'Vercel'],
     featured: false,
   },
 ];
@@ -165,26 +157,21 @@ export default function Project() {
                 isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
               }`}
             >
-              {/* Floating Website Preview Canvas */}
               <div className="group relative w-full lg:w-3/5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/60 shadow-[0_0_30px_rgba(0,0,0,0.8)] transition-all duration-300 group-hover:border-orange-500/40">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} - Prem Raj Portfolio`}
-                    fill
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                  />
-
-                  {/* Browser Control Accent */}
-                  <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 backdrop-blur-md">
-                    <span className="h-2 w-2 rounded-full bg-rose-500/80" />
-                    <span className="h-2 w-2 rounded-full bg-amber-500/80" />
-                    <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
+                <Tooltip text={project.title} touchTrigger="tap">
+                  <div
+                    tabIndex={0}
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/60 shadow-[0_0_30px_rgba(0,0,0,0.8)] transition-all duration-300 group-hover:border-orange-500/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400"
+                  >
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} ${project.showcase ? 'on a laptop and phone' : 'project cover'}`}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      sizes="(max-width: 1023px) 100vw, 60vw"
+                    />
                   </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-                </div>
+                </Tooltip>
               </div>
 
               {/* Content Info */}
@@ -225,15 +212,17 @@ export default function Project() {
                     </a>
                   )}
 
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900/90 px-4 py-2.5 text-xs font-semibold text-neutral-200 transition-all hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
-                  >
-                    <FiGithub size={14} />
-                    <span>Source Code</span>
-                  </a>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900/90 px-4 py-2.5 text-xs font-semibold text-neutral-200 transition-all hover:border-neutral-500 hover:bg-neutral-800 hover:text-white"
+                    >
+                      <FiGithub size={14} />
+                      <span>Source Code</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -276,16 +265,25 @@ export default function Project() {
                   className="group flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-neutral-950/40 transition-all hover:border-orange-500/40 hover:bg-neutral-950/80"
                 >
                   {/* Image Preview */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-black">
-                    <Image
-                      src={project.image}
-                      alt={`${project.title} - Prem Raj`}
-                      fill
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
-                  </div>
+                  <Tooltip text={project.title} touchTrigger="tap">
+                    <div
+                      tabIndex={0}
+                      className="relative aspect-video w-full overflow-hidden bg-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400"
+                    >
+                      <Image
+                        src={project.image}
+                        alt={`${project.title} ${project.showcase ? 'on a laptop and phone' : 'project cover'}`}
+                        fill
+                        className={`object-cover transition-transform duration-300 group-hover:scale-105 ${
+                          project.showcase ? 'object-center' : 'object-top'
+                        }`}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                      {!project.showcase && (
+                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
+                      )}
+                    </div>
+                  </Tooltip>
 
                   {/* Content Body */}
                   <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
@@ -325,15 +323,17 @@ export default function Project() {
                           </a>
                         )}
 
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-xs font-medium text-neutral-400 transition-colors hover:text-white"
-                        >
-                          <FiGithub size={12} />
-                          <span>Code</span>
-                        </a>
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 text-xs font-medium text-neutral-400 transition-colors hover:text-white"
+                          >
+                            <FiGithub size={12} />
+                            <span>Code</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

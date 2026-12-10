@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { FaLinkedinIn, FaRocket, FaShieldAlt, FaWhatsapp } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { FiCheckCircle, FiGithub } from 'react-icons/fi';
+import Tooltip from '../common/Tooltip';
 import HeroImageCard from './HeroImageCard';
 
 export default function Hero() {
@@ -47,49 +48,62 @@ export default function Hero() {
             </div>
 
             {/* Action Buttons & Social Links */}
-            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
-              <a
-                href="https://github.com/PremRaj99"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
-              >
-                <FiGithub className="text-base sm:text-lg" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/premraj99"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
-              >
-                <FaLinkedinIn className="text-base sm:text-lg" />
-              </a>
-              <a
-                href="https://x.com/PremRaj0009"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X Profile"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
-              >
-                <FaXTwitter className="text-base sm:text-lg" />
-              </a>
+            <div>
+              <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                <Tooltip text="Browse my GitHub repositories" touchTrigger="hold">
+                  <a
+                    href="https://github.com/PremRaj99"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub Profile"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
+                  >
+                    <FiGithub className="text-base sm:text-lg" />
+                  </a>
+                </Tooltip>
+                <Tooltip text="View my LinkedIn profile" touchTrigger="hold">
+                  <a
+                    href="https://www.linkedin.com/in/premraj99"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn Profile"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
+                  >
+                    <FaLinkedinIn className="text-base sm:text-lg" />
+                  </a>
+                </Tooltip>
+                <Tooltip text="Find me on X" touchTrigger="hold">
+                  <a
+                    href="https://x.com/PremRaj0009"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X Profile"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-neutral-300 transition-all duration-200 hover:bg-orange-500/10 hover:text-orange-400 sm:h-10 sm:w-10"
+                  >
+                    <FaXTwitter className="text-base sm:text-lg" />
+                  </a>
+                </Tooltip>
 
-              {/* WhatsApp Button with Subtle Green Beam */}
-              <div className="group/wa relative">
-                <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/30 to-emerald-400/20 opacity-75 blur-md transition-all duration-500 group-hover/wa:opacity-100 group-hover/wa:blur-lg" />
-                <a
-                  href="https://wa.me/916200103129"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp Direct Chat"
-                  className="relative flex items-center gap-2 rounded-xl bg-emerald-500/20 px-3.5 py-2.5 text-sm font-semibold text-emerald-400 backdrop-blur-xs transition-all hover:bg-emerald-500/30 hover:text-emerald-300"
-                >
-                  <FaWhatsapp size={16} />
-                  <span>WhatsApp</span>
-                </a>
+                {/* WhatsApp Button with Subtle Green Beam */}
+                <div className="group/wa relative">
+                  <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/30 to-emerald-400/20 opacity-75 blur-md transition-all duration-500 group-hover/wa:opacity-100 group-hover/wa:blur-lg" />
+                  <Tooltip text="Start a WhatsApp chat" touchTrigger="hold">
+                    <a
+                      href="https://wa.me/916200103129"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp Direct Chat"
+                      className="relative flex items-center gap-2 rounded-xl bg-emerald-500/20 px-3.5 py-2.5 text-sm font-semibold text-emerald-400 backdrop-blur-xs transition-all hover:bg-emerald-500/30 hover:text-emerald-300"
+                    >
+                      <FaWhatsapp size={16} />
+                      <span>WhatsApp</span>
+                    </a>
+                  </Tooltip>
+                </div>
               </div>
+              <p className="mt-2 hidden text-xs leading-snug text-neutral-400 pointer-coarse:block">
+                Press and hold a social button to see its tooltip.
+              </p>
             </div>
           </div>
 

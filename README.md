@@ -9,15 +9,15 @@ A production-ready, ultra-responsive, and modern developer portfolio built with 
 - **⚡ Hero Section**: Sales-focused headline, real-time availability status badge, and quick action links to GitHub, LinkedIn, and direct WhatsApp consultations.
 - **🗺️ Engineering Journey Timeline**: Interactive phase-by-phase timeline showcasing full-stack growth from UI/UX design to multi-tenant SaaS architecture, cloud DevOps, and payment gateways.
 - **💼 Featured Work Showcase**: Highlighting production-grade applications with live demos, source code repositories, and interactive preview cards:
-  1. **PhysioBuddies B2C Healthcare SaaS**: Multi-tenant healthcare booking, patient tracking, and practitioner analytics.
-  2. **Real-Time Multiplayer Chess Platform**: Full-stack WebSocket game engine with live move validation, timers, and rating systems.
-  3. **YogaLife Kolkata E-Commerce & Booking**: Studio storefront with class scheduling, booking portals, and online payment processing.
+  1. **Strat AI**: AI-powered crypto market research terminal with live charts, market scanning, and trade setup analysis.
+  2. **PhysioBuddies B2C Healthcare SaaS**: Multi-tenant healthcare booking, patient tracking, and practitioner analytics.
+  3. **Deera Games**: E-commerce storefront for game credits and digital vouchers.
 - **🧪 More Projects & Labs**:
-  1. **AI Music & Mood Classification SaaS**: Audio spectrum machine learning classifier.
-  2. **WebRTC Video & Real-Time Chat**: High-concurrency peer-to-peer video conferencing.
-  3. **Classic Arcade Canvas Game**: Retro Snake game with touch controls.
-  4. **EmergiNet Emergency Services Platform**: Location-based towing & dispatch app.
-  5. **Cyber Hunter Club Portal**: Member registration & team tracking portal.
+  1. **YogaLife Kolkata E-Commerce & Booking**: Studio storefront with class scheduling, booking portals, and online payment processing.
+  2. **Naya Savera Parivar**: Bilingual trust website with tools for donation receipts, cash and bank records, and monthly reports.
+  3. **School ERP**: Role-based dashboard for attendance, fees, academics, and exams.
+  4. **WebRTC Video & Real-Time Chat**: High-concurrency peer-to-peer video conferencing.
+  5. **EmergiNet Emergency Services Platform**: Location-based towing & dispatch app.
 - **📐 Interactive Architecture & Technical Stack**: Expandable fullscreen illustrations visualizing Frontend, Backend, Data & Performance, Cloud & DevOps, and Payment Integrations.
 - **📬 Conversational Contact CTA**: Quick outreach card with direct booking links.
 
