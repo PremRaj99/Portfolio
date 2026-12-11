@@ -6,11 +6,11 @@ import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 
 import { EDGES, LAYOUTS, STAGE_SIZES } from './integrations-arch/layouts';
-import { MiniTile, NODE_META, ServiceCard } from './integrations-arch/nodes';
+import { MiniTile, ServiceCard } from './integrations-arch/nodes';
 import BookingPhone from './integrations-arch/phone';
 import type { NodeId, ScenarioId, ServiceId } from './integrations-arch/scenarios';
 import { SCENARIOS, SCENARIO_ORDER, snapshotAt } from './integrations-arch/scenarios';
-import { CaptionBox, Packet, TONE_HEX, Wires, hopPoints } from './shared/diagram';
+import { CaptionBox, Packet, Wires, hopPoints } from './shared/diagram';
 import { EventLog, MiniEventLog } from './shared/event-log';
 import ScenarioToolbar from './shared/scenario-toolbar';
 import { StageCanvas, useScaledStage } from './shared/use-scaled-stage';
@@ -67,12 +67,6 @@ export default function IntegrationsIllustration() {
   const fastMs = step.dur * 0.85;
 
   const hop = !reducedMotion && step.hop ? step.hop : undefined;
-  const lastNode = hop?.[hop.length - 1];
-  const packetColor = step.payloadTone
-    ? TONE_HEX[step.payloadTone]
-    : lastNode && lastNode !== 'phone'
-      ? NODE_META[lastNode].color
-      : '#fb923c';
 
   return (
     <div ref={rootRef} className="relative flex h-full w-full flex-col select-none">
@@ -94,7 +88,7 @@ export default function IntegrationsIllustration() {
 
       <div ref={areaRef} className="relative min-h-0 w-full flex-1">
         <StageCanvas size={size} scale={scale}>
-          <Wires rects={layout.nodes} edges={EDGES} size={size} hop={hop} color={packetColor} />
+          <Wires rects={layout.nodes} edges={EDGES} size={size} hop={hop} />
 
           <BookingPhone
             rect={layout.nodes.phone}
@@ -123,13 +117,12 @@ export default function IntegrationsIllustration() {
           })}
 
           <AnimatePresence>
-            {hop && step.payload && (
+            {hop && step.sign && (
               <Packet
                 key={`${scenarioId}-${shownIdx}-${mode}`}
                 points={hopPoints(layout.nodes, hop)}
                 duration={(step.dur * 0.75) / 1000}
-                label={step.payload}
-                color={packetColor}
+                sign={step.sign}
               />
             )}
           </AnimatePresence>

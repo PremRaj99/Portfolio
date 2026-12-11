@@ -47,14 +47,14 @@ export const NODE_META: Record<ServiceId, NodeMeta> = {
     short: 'Webhook',
     tech: 'POST /api/webhooks',
     color: '#a78bfa',
-    icon: (c) => <Webhook className={cn(c, 'text-violet-400')} strokeWidth={1.75} />,
+    icon: (c) => <Webhook className={cn(c, 'text-neutral-300')} strokeWidth={1.75} />,
   },
   email: {
     title: 'Email',
     short: 'Email',
     tech: 'Resend · transactional',
     color: '#38bdf8',
-    icon: (c) => <Mail className={cn(c, 'text-sky-400')} strokeWidth={1.75} />,
+    icon: (c) => <Mail className={cn(c, 'text-neutral-300')} strokeWidth={1.75} />,
   },
   analytics: {
     title: 'Google Analytics 4',
@@ -134,9 +134,9 @@ function SeatLocks({
           user 91 · <Countdown from={ttl ?? 300} fastMs={fastMs} />
         </>
       ),
-      cls: 'text-amber-300 font-semibold',
+      cls: 'text-neutral-200 font-semibold',
     },
-    booked: { v: 'BOOKED ✓', cls: 'text-emerald-300 font-semibold' },
+    booked: { v: 'BOOKED ✓', cls: 'text-neutral-200 font-semibold' },
     expired: { v: 'expired → free', cls: 'text-neutral-400 line-through' },
     other: {
       v: (
@@ -144,16 +144,16 @@ function SeatLocks({
           user 2 · <Countdown from={300} />
         </>
       ),
-      cls: 'text-amber-300',
+      cls: 'text-neutral-200',
     },
   };
   const hot = lock !== 'none';
   const rowBg: Record<LockState, string> = {
     none: 'rgba(255, 255, 255, 0.025)',
-    held: 'rgba(251, 191, 36, 0.12)',
-    booked: 'rgba(52, 211, 153, 0.14)',
+    held: 'rgba(255, 255, 255, 0.07)',
+    booked: 'rgba(255, 255, 255, 0.1)',
     expired: 'rgba(255, 255, 255, 0.05)',
-    other: 'rgba(251, 191, 36, 0.08)',
+    other: 'rgba(255, 255, 255, 0.05)',
   };
 
   return (
@@ -195,10 +195,11 @@ function WebhookBody({ provider, received }: { provider: Provider; received: boo
           >
             {'{ '}
             <span>&quot;event&quot;</span>:{' '}
-            <span className="text-emerald-300">&quot;{event}&quot;</span>,{'\n  '}
-            <span>&quot;amount&quot;</span>: <span className="text-amber-300">45000</span>,{'\n  '}
+            <span className="text-neutral-200">&quot;{event}&quot;</span>,{'\n  '}
+            <span>&quot;amount&quot;</span>: <span className="text-neutral-200">45000</span>,
+            {'\n  '}
             <span>&quot;{meta}&quot;</span>: {'{ '}
-            <span>&quot;seat&quot;</span>: <span className="text-emerald-300">&quot;F7&quot;</span>
+            <span>&quot;seat&quot;</span>: <span className="text-neutral-200">&quot;F7&quot;</span>
             {' } }'}
           </motion.pre>
         ) : (
@@ -209,17 +210,17 @@ function WebhookBody({ provider, received }: { provider: Provider; received: boo
             exit={{ opacity: 0 }}
             className="flex items-center gap-1.5 rounded-md bg-white/[0.03] px-2 py-1.5 font-mono text-[9px] text-neutral-500"
           >
-            <span className="size-1.5 animate-pulse rounded-full bg-violet-400" />
+            <span className="size-1.5 rounded-full bg-neutral-300/60" />
             waiting for payment events…
           </motion.div>
         )}
       </AnimatePresence>
       {received && (
         <div className="mt-auto flex gap-1 font-mono text-[8.5px]">
-          <span className="truncate rounded border border-emerald-400/40 bg-emerald-400/10 px-1.5 py-px text-emerald-200">
+          <span className="truncate rounded border border-white/40 bg-white/[0.06] px-1.5 py-px text-neutral-200">
             {sig} ✓
           </span>
-          <span className="shrink-0 rounded border border-emerald-400/40 bg-emerald-400/10 px-1.5 py-px text-emerald-200">
+          <span className="shrink-0 rounded border border-white/40 bg-white/[0.06] px-1.5 py-px text-neutral-200">
             idempotent ✓
           </span>
         </div>
@@ -243,12 +244,12 @@ function Inbox({ sent }: { sent: boolean }) {
             animate={{ opacity: 1, height: 'auto' }}
             className="flex flex-col gap-1 overflow-hidden"
           >
-            <div className="flex items-center gap-1.5 rounded bg-sky-400/10 px-1.5 py-0.5">
-              <span className="size-1.5 shrink-0 rounded-full bg-sky-400" />
+            <div className="flex items-center gap-1.5 rounded bg-white/[0.06] px-1.5 py-0.5">
+              <span className="size-1.5 shrink-0 rounded-full bg-neutral-300" />
               <span className="truncate font-semibold text-neutral-100">
                 Your ticket · Starfall F7
               </span>
-              <span className="ml-auto font-mono text-[8px] text-sky-300">now</span>
+              <span className="ml-auto font-mono text-[8px] text-neutral-200">now</span>
             </div>
             <div className="flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] p-1.5">
               <QrCode size={34} className="shrink-0 rounded-sm" />
@@ -273,7 +274,7 @@ function Inbox({ sent }: { sent: boolean }) {
 }
 
 const FUNNEL_LABEL = ['Viewed show', 'Picked seat', 'Reached payment', 'Booked'];
-const FUNNEL_BAR = ['bg-neutral-500', 'bg-amber-500/70', 'bg-amber-400/80', 'bg-emerald-400'];
+const FUNNEL_BAR = ['bg-neutral-700', 'bg-neutral-600', 'bg-neutral-500', 'bg-neutral-300'];
 
 function FunnelBars({ funnel }: { funnel: Funnel }) {
   return (
@@ -292,7 +293,7 @@ function FunnelBars({ funnel }: { funnel: Funnel }) {
                 animate={{ scale: 1 }}
                 className={cn(
                   'font-mono tabular-nums',
-                  bumped ? 'font-semibold text-emerald-300' : 'text-neutral-400',
+                  bumped ? 'font-semibold text-neutral-200' : 'text-neutral-400',
                 )}
               >
                 {v.toLocaleString('en-IN')}

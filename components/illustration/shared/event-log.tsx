@@ -37,7 +37,7 @@ export function EventLog({
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
     >
       <div className="mb-2 flex items-center gap-2">
-        <span className="rounded-md bg-orange-500/10 px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider text-orange-300 uppercase">
+        <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider text-neutral-200 uppercase">
           Event log
         </span>
         <div className="relative h-[18px] min-w-0 flex-1 overflow-hidden">
@@ -66,11 +66,11 @@ export function EventLog({
             <motion.div
               key={l.key}
               layout
-              initial={{ opacity: 0, x: -10, backgroundColor: 'rgba(251, 146, 60, 0.14)' }}
+              initial={{ opacity: 0, x: -10, backgroundColor: 'rgba(255, 255, 255, 0.07)' }}
               animate={{
                 opacity: i === 0 ? 1 : 0.65,
                 x: 0,
-                backgroundColor: 'rgba(251, 146, 60, 0)',
+                backgroundColor: 'rgba(255, 255, 255, 0)',
               }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
@@ -101,7 +101,7 @@ export function MiniEventLog({ rect, log }: { rect: Rect; log: TimedLog[] }) {
       className="absolute flex flex-col justify-center gap-0.5 overflow-hidden rounded-xl border border-white/[0.06] bg-[#0b0b0b] px-2.5 font-mono"
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
     >
-      <div className="mb-0.5 text-[9px] font-bold tracking-wider text-orange-300 uppercase">
+      <div className="mb-0.5 text-[9px] font-bold tracking-wider text-neutral-200 uppercase">
         Event log
       </div>
       {log.length === 0 && <div className="text-[9.5px] text-neutral-600">no events yet…</div>}

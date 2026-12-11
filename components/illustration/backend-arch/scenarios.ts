@@ -1,7 +1,7 @@
 // Story data for the Backend Architecture illustration:
 // "What happens when you tap Place Order" in a food delivery app.
 
-import type { Note, Tone } from '../shared/diagram';
+import type { Note, PacketSign, Tone } from '../shared/diagram';
 
 export type NodeId =
   | 'phone'
@@ -24,7 +24,7 @@ export type Step = {
   dur: number;
   caption: string;
   hop?: NodeId[];
-  payload?: string;
+  sign?: PacketSign;
   payloadTone?: Tone;
   active?: NodeId[];
   notes?: Partial<Record<ServiceId, Note>>;
@@ -52,7 +52,7 @@ const OPENING: Step[] = [
     dur: 1000,
     caption: 'Gateway checks the login token & rate limit',
     hop: ['phone', 'gateway'],
-    payload: 'POST /orders',
+    sign: 'request',
     active: ['gateway'],
     phone: 'placing',
     rate: 43,
@@ -63,7 +63,7 @@ const OPENING: Step[] = [
     dur: 1000,
     caption: 'Order service validates the cart & price',
     hop: ['gateway', 'order'],
-    payload: '{ user: 91, items: 3 }',
+    sign: 'data',
     active: ['order'],
     notes: { order: { text: 'cart valid · ₹486', tone: 'ok' } },
     spans: [{ label: 'order svc', ms: 12, lane: 'sync' }],
@@ -72,7 +72,7 @@ const OPENING: Step[] = [
     dur: 1000,
     caption: 'Order saved as PENDING inside a transaction',
     hop: ['order', 'postgres'],
-    payload: 'INSERT #8812',
+    sign: 'database',
     active: ['postgres'],
     db: 'pending',
     notes: {
@@ -85,7 +85,7 @@ const OPENING: Step[] = [
     dur: 1300,
     caption: 'Payment service charges ₹486 via UPI',
     hop: ['postgres', 'order', 'payment'],
-    payload: 'charge ₹486',
+    sign: 'payment',
     active: ['payment'],
     notes: { payment: { text: 'UPI · authorising…', tone: 'warn' } },
   },
@@ -101,7 +101,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'Payment captured → transaction COMMIT',
         hop: ['payment', 'postgres'],
-        payload: 'status = PAID',
+        sign: 'database',
         payloadTone: 'ok',
         active: ['postgres'],
         db: 'paid',
@@ -118,7 +118,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1300,
         caption: '201 Created: order placed in 167 ms',
         hop: ['postgres', 'order', 'gateway', 'phone'],
-        payload: '201 Created',
+        sign: 'ok',
         payloadTone: 'ok',
         active: ['phone'],
         phone: 'placed',
@@ -127,7 +127,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'An order.placed event is published to Kafka',
         hop: ['postgres', 'kafka'],
-        payload: 'order.placed',
+        sign: 'event',
         active: ['kafka'],
         kafkaEvent: 'order.placed',
         notes: { kafka: { text: 'order.placed · offset 9124', tone: 'ok' } },
@@ -137,7 +137,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'Notification worker assigns a rider',
         hop: ['kafka', 'notify'],
-        payload: 'order.placed',
+        sign: 'event',
         active: ['notify'],
         notes: { notify: { text: 'rider assigned · push queued', tone: 'ok' } },
         spans: [{ label: 'rider match', ms: 24, lane: 'async' }],
@@ -146,7 +146,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1100,
         caption: 'Push notification lands on the phone',
         hop: ['notify', 'phone'],
-        payload: 'push 🔔',
+        sign: 'notify',
         payloadTone: 'ok',
         active: ['phone'],
         push: true,
@@ -168,7 +168,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'Gateway checks the login token & rate limit',
         hop: ['phone', 'gateway'],
-        payload: 'GET /menu/42',
+        sign: 'request',
         active: ['gateway'],
         rate: 43,
         notes: { gateway: { text: 'JWT ✓ · 43/100 per min', tone: 'ok' } },
@@ -178,7 +178,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'Menu service asks the Redis cache first',
         hop: ['gateway', 'menu'],
-        payload: 'restaurant 42',
+        sign: 'data',
         active: ['menu'],
         notes: { menu: { text: 'checking cache…', tone: 'warn' } },
         spans: [{ label: 'menu svc', ms: 1, lane: 'sync' }],
@@ -187,7 +187,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1200,
         caption: 'Cache HIT: the database is never touched',
         hop: ['menu', 'redis'],
-        payload: 'GET menu:42',
+        sign: 'cache',
         active: ['redis'],
         redisHit: true,
         dbSkipped: true,
@@ -207,7 +207,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1300,
         caption: 'Menu appears in 4.4 ms, straight from cache',
         hop: ['redis', 'menu', 'gateway', 'phone'],
-        payload: '200 · 24 items',
+        sign: 'ok',
         payloadTone: 'ok',
         active: ['phone'],
         phone: 'menu',
@@ -225,7 +225,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1100,
         caption: 'The bank declines the payment',
         hop: ['payment', 'order'],
-        payload: '✕ declined',
+        sign: 'error',
         payloadTone: 'error',
         active: ['order'],
         notes: {
@@ -238,7 +238,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1000,
         caption: 'ROLLBACK: no half-saved order is left behind',
         hop: ['order', 'postgres'],
-        payload: 'ROLLBACK',
+        sign: 'undo',
         payloadTone: 'error',
         active: ['postgres'],
         db: 'rollback',
@@ -249,7 +249,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1300,
         caption: '402: a clear error, and no money is deducted',
         hop: ['postgres', 'order', 'gateway', 'phone'],
-        payload: '402 Payment failed',
+        sign: 'error',
         payloadTone: 'error',
         active: ['phone'],
         phone: 'failed',

@@ -7,15 +7,7 @@ import type { ReactNode } from 'react';
 import { SiGithubactions, SiKubernetes, SiPrometheus } from 'react-icons/si';
 
 import type { NodeMeta, Rect, Tone } from '../shared/diagram';
-import {
-  CardHeader,
-  MiniTileFrame,
-  NodeFrame,
-  NoteLine,
-  StatusDot,
-  TONE_HEX,
-  TONE_TEXT,
-} from '../shared/diagram';
+import { CardHeader, MiniTileFrame, NodeFrame, NoteLine, StatusDot } from '../shared/diagram';
 import type { Metrics, NodeId, Pod, Scenario, Snapshot, TermLine, Version } from './scenarios';
 import { CI_STEPS, VERSION_HEX } from './scenarios';
 
@@ -25,7 +17,7 @@ export const NODE_META: Record<NodeId, NodeMeta> = {
     short: 'Developer',
     tech: 'Terminal · zsh',
     color: '#34d399',
-    icon: (c) => <SquareTerminal className={cn(c, 'text-emerald-400')} strokeWidth={1.75} />,
+    icon: (c) => <SquareTerminal className={cn(c, 'text-neutral-300')} strokeWidth={1.75} />,
   },
   ci: {
     title: 'GitHub Actions',
@@ -46,7 +38,7 @@ export const NODE_META: Record<NodeId, NodeMeta> = {
     short: 'Users',
     tech: 'shop.app · live traffic',
     color: '#fb923c',
-    icon: (c) => <Users className={cn(c, 'text-orange-400')} strokeWidth={1.75} />,
+    icon: (c) => <Users className={cn(c, 'text-neutral-300')} strokeWidth={1.75} />,
   },
   monitor: {
     title: 'Prometheus',
@@ -87,6 +79,24 @@ const METRIC_LABEL: Record<keyof Metrics, string> = {
 
 const METRIC_SHORT: Record<keyof Metrics, string> = { rps: 'traffic', p95: 'p95', err: 'errors' };
 
+// A small, muted palette for charts and status labels only (no glow): traffic is sky,
+// health is green / amber / red.
+const TRAFFIC_HEX = '#38bdf8';
+const STATUS_HEX: Record<Tone, string> = {
+  neutral: '#a3a3a3',
+  ok: '#34d399',
+  hit: '#34d399',
+  warn: '#fbbf24',
+  error: '#f87171',
+};
+const STATUS_TEXT: Record<Tone, string> = {
+  neutral: 'text-neutral-300',
+  ok: 'text-emerald-400',
+  hit: 'text-emerald-400',
+  warn: 'text-amber-300',
+  error: 'text-red-400',
+};
+
 // --- Full-size cards (full + portrait layouts) ---
 
 export function ServiceCard(props: CardProps) {
@@ -107,8 +117,8 @@ export function ServiceCard(props: CardProps) {
 const TERM_CLASS: Record<TermLine['kind'], string> = {
   cmd: 'text-neutral-100',
   out: 'text-neutral-500',
-  ok: 'text-emerald-400',
-  err: 'text-red-400',
+  ok: 'text-neutral-300',
+  err: 'text-neutral-300',
 };
 
 function TerminalCard({ rect, snap, scenario, active }: CardProps) {
@@ -120,9 +130,9 @@ function TerminalCard({ rect, snap, scenario, active }: CardProps) {
   return (
     <NodeFrame rect={rect} color={meta.color} active={active} className="flex flex-col">
       <div className="flex items-center gap-1.5 border-b border-white/[0.06] px-2.5 py-1.5">
-        <span className="size-[7px] rounded-full bg-[#ff5f57]" />
-        <span className="size-[7px] rounded-full bg-[#febc2e]" />
-        <span className="size-[7px] rounded-full bg-[#28c840]" />
+        <span className="size-[7px] rounded-full bg-neutral-700" />
+        <span className="size-[7px] rounded-full bg-neutral-700" />
+        <span className="size-[7px] rounded-full bg-neutral-700" />
         <span className="flex-1 text-center font-mono text-[9.5px] text-neutral-500">
           ~/shop — zsh
         </span>
@@ -144,8 +154,8 @@ function TerminalCard({ rect, snap, scenario, active }: CardProps) {
             >
               {l.kind === 'cmd' && (
                 <>
-                  <span className="text-emerald-400">➜ </span>
-                  <span className="text-sky-400">shop </span>
+                  <span className="text-neutral-300">➜ </span>
+                  <span className="text-neutral-300">shop </span>
                 </>
               )}
               {l.text}
@@ -153,8 +163,8 @@ function TerminalCard({ rect, snap, scenario, active }: CardProps) {
           ))}
         </AnimatePresence>
         <div>
-          <span className="text-emerald-400">➜ </span>
-          <span className="text-sky-400">shop </span>
+          <span className="text-neutral-300">➜ </span>
+          <span className="text-neutral-300">shop </span>
           <motion.span
             className="inline-block h-[10px] w-[6px] translate-y-[1px] bg-neutral-300"
             animate={{ opacity: [1, 0] }}
@@ -187,15 +197,15 @@ function CiCard({ rect, snap, scenario, active }: CardProps) {
           return (
             <div key={name} className="flex items-center gap-1.5">
               {done ? (
-                <Check className="size-3 text-emerald-400" strokeWidth={3} />
+                <Check className="size-3 text-neutral-300" strokeWidth={3} />
               ) : running ? (
-                <Loader2 className="size-3 animate-spin text-amber-300" />
+                <Loader2 className="size-3 animate-spin text-neutral-200" />
               ) : (
                 <Circle className="size-3 text-neutral-700" />
               )}
               <span
                 className={
-                  done ? 'text-neutral-300' : running ? 'text-amber-200' : 'text-neutral-600'
+                  done ? 'text-neutral-300' : running ? 'text-neutral-200' : 'text-neutral-600'
                 }
               >
                 {name}
@@ -212,7 +222,7 @@ function CiCard({ rect, snap, scenario, active }: CardProps) {
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-auto flex items-center gap-1.5 self-start rounded-md border border-violet-400/40 bg-violet-400/10 px-1.5 py-0.5 font-mono text-[9px] text-violet-200"
+            className="mt-auto flex items-center gap-1.5 self-start rounded-md border border-white/40 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] text-neutral-200"
           >
             <Box className="size-3" /> {snap.image} → ECR
           </motion.div>
@@ -229,7 +239,7 @@ function DockerLayers({ done }: { done: boolean }) {
       {[0, 1, 2, 3, 4].map((i) => (
         <motion.span
           key={i}
-          className="h-[7px] w-[4px] rounded-[1px] bg-sky-400"
+          className="h-[7px] w-[4px] rounded-[1px] bg-neutral-300"
           initial={{ opacity: 0.15 }}
           animate={{ opacity: done ? 0.9 : [0.15, 0.9] }}
           transition={done ? { duration: 0.2 } : { duration: 0.5, delay: i * 0.18 }}
@@ -313,12 +323,13 @@ function TrafficBar({ split, className }: { split: [number, number]; className?:
 
 const POD_STATUS: Record<Pod['s'], { label: string; cls: string; border: string }> = {
   ready: { label: 'Running', cls: 'text-emerald-400', border: 'rgba(255,255,255,0.08)' },
-  starting: { label: 'Starting…', cls: 'text-amber-300', border: 'rgba(252,211,77,0.45)' },
-  failing: { label: '500 errors', cls: 'text-red-400', border: 'rgba(248,113,113,0.7)' },
+  starting: { label: 'Starting…', cls: 'text-amber-300', border: 'rgba(255,255,255,0.25)' },
+  failing: { label: '✕ 500s', cls: 'text-red-400', border: 'rgba(255,255,255,0.6)' },
   terminating: { label: 'Draining', cls: 'text-neutral-500', border: 'rgba(255,255,255,0.05)' },
 };
 
-const cpuColor = (cpu: number) => (cpu > 80 ? '#f87171' : cpu > 60 ? '#fcd34d' : '#34d399');
+const cpuColor = (cpu: number) =>
+  cpu > 80 ? STATUS_HEX.error : cpu > 60 ? STATUS_HEX.warn : STATUS_HEX.ok;
 
 function VersionChip({ v }: { v: Version }) {
   return (
@@ -341,7 +352,7 @@ function PodCard({ pod, rps }: { pod: Pod; rps?: number }) {
         opacity: pod.s === 'terminating' ? 0.4 : 1,
         scale: 1,
         borderColor: st.border,
-        backgroundColor: pod.s === 'failing' ? 'rgba(239,68,68,0.1)' : 'rgba(255,255,255,0.03)',
+        backgroundColor: pod.s === 'failing' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)',
       }}
       exit={{ opacity: 0, scale: 0.8 }}
       transition={{ duration: 0.35 }}
@@ -372,7 +383,9 @@ function PodCard({ pod, rps }: { pod: Pod; rps?: number }) {
       {rps !== undefined && (
         <div className="flex items-baseline justify-between border-t border-white/[0.05] pt-1 font-mono">
           <span className="text-[8px] text-neutral-600">traffic</span>
-          <span className={cn('text-[10px] font-bold', rps ? 'text-sky-300' : 'text-neutral-600')}>
+          <span
+            className={cn('text-[10px] font-bold', rps ? 'text-neutral-200' : 'text-neutral-600')}
+          >
             {rps ? fmtMetric.rps(rps) : '—'}
           </span>
         </div>
@@ -393,25 +406,13 @@ function UsersCard({ rect, snap, active }: CardProps) {
         <div className="mt-auto flex items-center gap-2">
           <span className="font-mono text-[9px] text-neutral-500">live</span>
           <VersionChip v={snap.live} />
-          <div className="ml-auto flex gap-[3px]">
-            {Array.from({ length: 24 }).map((_, i) => (
-              <motion.span
-                key={i}
-                className="size-[6px] rounded-full"
-                animate={{
-                  backgroundColor: failing && i % 10 === 3 ? '#f87171' : '#34d399',
-                  opacity: [0.35, 1, 0.35],
-                }}
-                transition={{
-                  opacity: {
-                    duration: snap.metrics.rps > 5000 ? 0.5 : 1.6,
-                    repeat: Infinity,
-                    delay: (i % 6) * 0.12,
-                  },
-                  backgroundColor: { duration: 0.3 },
-                }}
-              />
-            ))}
+          <div className="ml-auto">
+            <Sparkline
+              values={snap.series.rps}
+              width={rect.w - 110}
+              height={16}
+              color={failing ? STATUS_HEX.error : TRAFFIC_HEX}
+            />
           </div>
         </div>
       )}
@@ -463,7 +464,7 @@ function MetricChart({
 }) {
   const v = snap.metrics[k];
   const tone = metricTone[k](v);
-  const color = k === 'rps' ? '#38bdf8' : tone === 'neutral' ? '#a3a3a3' : TONE_HEX[tone];
+  const color = k === 'rps' ? TRAFFIC_HEX : STATUS_HEX[tone];
   return (
     <div>
       <div className="flex items-baseline justify-between">
@@ -473,7 +474,7 @@ function MetricChart({
         <span
           className={cn(
             'font-mono text-[10.5px] font-bold',
-            k === 'rps' ? 'text-sky-300' : TONE_TEXT[tone],
+            k === 'rps' ? 'text-sky-300' : STATUS_TEXT[tone],
           )}
         >
           {fmtMetric[k](v)}
@@ -558,8 +559,8 @@ function MiniTile({ id, rect, snap, scenario, active }: CardProps) {
 
 const MINI_POD: Record<Pod['s'], string> = {
   ready: 'border-white/10 bg-white/[0.04]',
-  starting: 'border-dashed border-amber-300/60 bg-amber-300/5',
-  failing: 'border-red-400/70 bg-red-500/15',
+  starting: 'border-dashed border-white/40 bg-white/[0.03]',
+  failing: 'border-white/40 bg-white/[0.09]',
   terminating: 'border-white/5 bg-transparent opacity-40',
 };
 
@@ -572,7 +573,7 @@ function ClusterMini({ rect, snap, active }: CardProps) {
       <div className="flex items-center gap-1.5">
         {meta.icon('size-4')}
         <span className="text-[11px] font-bold text-neutral-100">Kubernetes</span>
-        <span className={cn('ml-auto font-mono text-[9px]', TONE_TEXT[note.tone ?? 'neutral'])}>
+        <span className={cn('ml-auto font-mono text-[9px]', STATUS_TEXT[note.tone ?? 'neutral'])}>
           {ready}/{snap.pods.length} ready
         </span>
         <StatusDot tone={note.tone ?? 'neutral'} active={active} />

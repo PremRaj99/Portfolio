@@ -6,10 +6,10 @@ import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 
 import { EDGES, LAYOUTS, STAGE_SIZES } from './cloud-arch/layouts';
-import { CompactNode, NODE_META, ServiceCard } from './cloud-arch/nodes';
+import { CompactNode, ServiceCard } from './cloud-arch/nodes';
 import type { NodeId, ScenarioId } from './cloud-arch/scenarios';
 import { SCENARIOS, SCENARIO_ORDER, snapshotAt } from './cloud-arch/scenarios';
-import { CaptionBox, Packet, TONE_HEX, Wires, hopPoints } from './shared/diagram';
+import { CaptionBox, Packet, Wires, hopPoints } from './shared/diagram';
 import { EventLog, MiniEventLog } from './shared/event-log';
 import ScenarioToolbar from './shared/scenario-toolbar';
 import { StageCanvas, useScaledStage } from './shared/use-scaled-stage';
@@ -56,12 +56,6 @@ export default function CloudAndDevOps() {
   const activeSet = new Set<NodeId>(step.active ?? []);
 
   const hop = !reducedMotion && step.hop ? step.hop : undefined;
-  const lastNode = hop?.[hop.length - 1];
-  const packetColor = step.payloadTone
-    ? TONE_HEX[step.payloadTone]
-    : lastNode
-      ? NODE_META[lastNode].color
-      : '#fb923c';
 
   return (
     <div ref={rootRef} className="relative flex h-full w-full flex-col select-none">
@@ -83,7 +77,7 @@ export default function CloudAndDevOps() {
 
       <div ref={areaRef} className="relative min-h-0 w-full flex-1">
         <StageCanvas size={size} scale={scale}>
-          <Wires rects={layout.nodes} edges={EDGES} size={size} hop={hop} color={packetColor} />
+          <Wires rects={layout.nodes} edges={EDGES} size={size} hop={hop} />
 
           {NODE_IDS.map((id) => {
             const props = {
@@ -101,13 +95,12 @@ export default function CloudAndDevOps() {
           })}
 
           <AnimatePresence>
-            {hop && step.payload && (
+            {hop && step.sign && (
               <Packet
                 key={`${scenarioId}-${shownIdx}-${mode}`}
                 points={hopPoints(layout.nodes, hop)}
                 duration={(step.dur * 0.75) / 1000}
-                label={step.payload}
-                color={packetColor}
+                sign={step.sign}
               />
             )}
           </AnimatePresence>
