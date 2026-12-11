@@ -30,7 +30,7 @@ export const NODE_META: Record<ServiceId, NodeMeta> = {
     short: 'Menu',
     tech: 'Node.js · REST',
     color: '#fbbf24',
-    icon: (c) => <UtensilsCrossed className={cn(c, 'text-amber-400')} strokeWidth={1.75} />,
+    icon: (c) => <UtensilsCrossed className={cn(c, 'text-neutral-300')} strokeWidth={1.75} />,
   },
   order: {
     title: 'Order Service',
@@ -120,7 +120,7 @@ function RateBar({ rate }: { rate: number }) {
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
         <motion.div
-          className="h-full rounded-full bg-violet-400/70"
+          className="h-full rounded-full bg-neutral-300/70"
           initial={false}
           animate={{ width: `${rate}%` }}
         />
@@ -142,12 +142,12 @@ function RedisKeys({ hit, rate }: { hit: boolean; rate: number }) {
           key={r.k}
           initial={false}
           animate={{
-            backgroundColor: r.hot ? 'rgba(52, 211, 153, 0.14)' : 'rgba(255, 255, 255, 0.025)',
+            backgroundColor: r.hot ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.025)',
           }}
           className="flex justify-between rounded px-1.5 py-px"
         >
-          <span className={r.hot ? 'text-emerald-200' : 'text-neutral-400'}>{r.k}</span>
-          <span className={r.hot ? 'font-semibold text-emerald-300' : 'text-neutral-500'}>
+          <span className={r.hot ? 'text-neutral-200' : 'text-neutral-400'}>{r.k}</span>
+          <span className={r.hot ? 'font-semibold text-neutral-200' : 'text-neutral-500'}>
             {r.v}
           </span>
         </motion.div>
@@ -162,9 +162,9 @@ const DB_ROWS = [
 ];
 
 const NEW_ROW: Record<Exclude<DbRow, 'none'>, { status: string; cls: string }> = {
-  pending: { status: 'PENDING', cls: 'bg-amber-400/10 text-amber-200' },
-  paid: { status: 'PAID', cls: 'bg-emerald-400/10 text-emerald-200' },
-  rollback: { status: 'ROLLBACK', cls: 'bg-red-500/10 text-red-300 line-through' },
+  pending: { status: 'PENDING', cls: 'bg-white/[0.06] text-neutral-200' },
+  paid: { status: 'PAID', cls: 'bg-white/[0.06] text-neutral-200' },
+  rollback: { status: 'ROLLBACK', cls: 'bg-white/[0.06] text-neutral-200 line-through' },
 };
 
 function OrdersTable({ db }: { db: DbRow }) {
@@ -213,7 +213,7 @@ function EventLane({ events }: { events: string[] }) {
             layout
             initial={{ opacity: 0, x: -14 }}
             animate={{ opacity: 1, x: 0 }}
-            className="shrink-0 rounded border border-emerald-400/40 bg-emerald-400/10 px-1.5 py-0.5 text-emerald-200"
+            className="shrink-0 rounded border border-white/40 bg-white/[0.06] px-1.5 py-0.5 text-neutral-200"
           >
             {e}
           </motion.span>

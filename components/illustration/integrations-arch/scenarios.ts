@@ -2,7 +2,7 @@
 // "Booking a movie seat": Redis seat lock, Razorpay / Stripe payment, signed webhook,
 // emailed ticket and a GA4 purchase event.
 
-import type { Note, Tone } from '../shared/diagram';
+import type { Note, PacketSign, Tone } from '../shared/diagram';
 import type { LogLine, TimedLog } from '../shared/event-log';
 
 export type NodeId =
@@ -28,7 +28,7 @@ export type Step = {
   dur: number;
   caption: string;
   hop?: NodeId[];
-  payload?: string;
+  sign?: PacketSign;
   payloadTone?: Tone;
   active?: NodeId[];
   notes?: Partial<Record<ServiceId, Note>>;
@@ -74,7 +74,7 @@ const OPENING: Step[] = [
     dur: 1000,
     caption: 'App asks the API to hold seat F7',
     hop: ['phone', 'api'],
-    payload: 'POST /holds F7',
+    sign: 'request',
     active: ['api'],
     notes: { api: { text: 'hold request · user 91', tone: 'warn' } },
     log: { event: 'hold.requested', detail: 'seat F7 · user 91' },
@@ -83,7 +83,7 @@ const OPENING: Step[] = [
     dur: 1100,
     caption: 'Redis locks F7 for 5 min (SET NX EX)',
     hop: ['api', 'redis'],
-    payload: 'SET seat:F7 NX EX 300',
+    sign: 'lock',
     active: ['redis'],
     lock: 'held',
     seat: 'held',
@@ -94,7 +94,7 @@ const OPENING: Step[] = [
     dur: 1200,
     caption: 'Another user tries F7: blocked ✕',
     hop: ['api', 'redis'],
-    payload: 'user 2 → F7?',
+    sign: 'user',
     payloadTone: 'error',
     active: ['redis'],
     notes: { redis: { text: 'NX ✕ already held', tone: 'error' } },
@@ -104,7 +104,7 @@ const OPENING: Step[] = [
     dur: 1200,
     caption: 'Seat held: payment sheet opens',
     hop: ['redis', 'api', 'phone'],
-    payload: '200 · held 5:00',
+    sign: 'ok',
     payloadTone: 'ok',
     active: ['phone'],
     phone: 'pay',
@@ -126,7 +126,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1400,
       caption: rz ? 'Pays ₹450 by UPI via Razorpay' : 'Pays ₹450 by card via Stripe',
       hop: ['phone', p],
-      payload: rz ? 'UPI · ₹450' : 'card •••• 4242',
+      sign: 'payment',
       active: [p],
       phone: 'paying',
       notes: {
@@ -143,7 +143,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1200,
       caption: `${name} webhook: payment ${rz ? 'captured' : 'succeeded'}`,
       hop: [p, 'webhook'],
-      payload: event,
+      sign: 'webhook',
       payloadTone: 'ok',
       active: ['webhook'],
       webhook: true,
@@ -157,7 +157,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1000,
       caption: 'Webhook turns the hold into a booking',
       hop: ['webhook', 'redis'],
-      payload: 'F7 → BOOKED',
+      sign: 'database',
       payloadTone: 'ok',
       active: ['redis'],
       lock: 'booked',
@@ -169,7 +169,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1100,
       caption: 'Ticket with QR code is emailed',
       hop: ['webhook', 'email'],
-      payload: 'send ticket',
+      sign: 'mail',
       active: ['email'],
       email: true,
       notes: { email: { text: 'delivered · ticket GX-48213', tone: 'ok' } },
@@ -179,7 +179,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1000,
       caption: 'GA4 logs the purchase in the funnel',
       hop: ['webhook', 'analytics'],
-      payload: 'purchase ₹450',
+      sign: 'analytics',
       active: ['analytics'],
       funnelAdd: [0, 0, 0, 1],
       notes: { analytics: { text: 'purchase · value ₹450', tone: 'ok' } },
@@ -189,7 +189,7 @@ function paidFlow(p: Provider): Step[] {
       dur: 1200,
       caption: 'App shows the ticket, ready to scan',
       hop: ['webhook', 'api', 'phone'],
-      payload: 'booking confirmed',
+      sign: 'ok',
       payloadTone: 'ok',
       active: ['phone'],
       phone: 'ticket',
@@ -248,7 +248,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
         dur: 1200,
         caption: 'Another user can now book F7',
         hop: ['api', 'redis'],
-        payload: 'user 2 → F7 ✓',
+        sign: 'user',
         payloadTone: 'ok',
         active: ['redis'],
         lock: 'other',

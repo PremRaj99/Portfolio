@@ -2,7 +2,7 @@
 // "From git push to live, without downtime" — canary deploys, autoscaling for a sale,
 // and an automatic rollback when a release goes bad.
 
-import type { Note, Tone } from '../shared/diagram';
+import type { Note, PacketSign, Tone } from '../shared/diagram';
 import type { LogLine, TimedLog } from '../shared/event-log';
 
 export type NodeId = 'terminal' | 'ci' | 'cluster' | 'users' | 'monitor';
@@ -16,7 +16,7 @@ export type Step = {
   dur: number;
   caption: string;
   hop?: NodeId[];
-  payload?: string;
+  sign?: PacketSign;
   payloadTone?: Tone;
   active?: NodeId[];
   notes?: Partial<Record<NodeId, Note>>;
@@ -51,6 +51,7 @@ export const CI_STEPS: [string, string][] = [
   ['push to ECR', '9s'],
 ];
 
+// Charts and labels in this illustration keep a little color; cards and wires stay neutral.
 export const VERSION_HEX: Record<Version, string> = { 'v1.4': '#38bdf8', 'v1.5': '#a78bfa' };
 
 const pod = (id: string, v: Version, s: PodState = 'ready', cpu = 36): Pod => ({ id, v, s, cpu });
@@ -75,7 +76,7 @@ const DEPLOY: Step[] = [
     dur: 1100,
     caption: 'GitHub Actions starts the pipeline',
     hop: ['terminal', 'ci'],
-    payload: 'push a3f9c1',
+    sign: 'commit',
     active: ['ci'],
     ci: { done: 2, running: true },
     term: [out('main → main · pipeline #412 queued')],
@@ -102,7 +103,7 @@ const DEPLOY: Step[] = [
     dur: 1300,
     caption: 'Canary: 1 new pod takes 10% of traffic',
     hop: ['ci', 'cluster'],
-    payload: 'deploy shop:v1.5',
+    sign: 'deploy',
     active: ['cluster'],
     pods: [...STABLE, pod('d4', 'v1.5', 'starting', 0)],
     split: [90, 10],
@@ -113,7 +114,7 @@ const DEPLOY: Step[] = [
     dur: 1300,
     caption: 'Canary is healthy: no extra errors',
     hop: ['cluster', 'monitor'],
-    payload: 'metrics ✓',
+    sign: 'metrics',
     payloadTone: 'ok',
     active: ['monitor'],
     pods: [...STABLE, pod('d4', 'v1.5')],
@@ -139,7 +140,7 @@ const DEPLOY: Step[] = [
     dur: 1300,
     caption: 'All traffic on v1.5, old pods drained',
     hop: ['cluster', 'users'],
-    payload: 'v1.5 live',
+    sign: 'ok',
     payloadTone: 'ok',
     active: ['users'],
     pods: [pod('d4', 'v1.5'), pod('e5', 'v1.5'), pod('f6', 'v1.5')],
@@ -171,7 +172,7 @@ const SPIKE: Step[] = [
     dur: 1300,
     caption: 'Traffic jumps 25× in one minute',
     hop: ['users', 'cluster'],
-    payload: '10.5k req/s',
+    sign: 'traffic',
     payloadTone: 'warn',
     active: ['cluster'],
     pods: hot(94),
@@ -186,7 +187,7 @@ const SPIKE: Step[] = [
     dur: 1300,
     caption: 'Prometheus spots the CPU spike',
     hop: ['cluster', 'monitor'],
-    payload: 'CPU 94%',
+    sign: 'alert',
     payloadTone: 'error',
     active: ['monitor'],
     term: [cmd('kubectl get hpa shop'), out('shop  cpu 94%/70%  replicas 3 → 8')],
@@ -196,7 +197,7 @@ const SPIKE: Step[] = [
     dur: 1300,
     caption: 'Autoscaler adds pods: 3 → 8',
     hop: ['monitor', 'cluster'],
-    payload: 'scale out → 8',
+    sign: 'scale',
     active: ['cluster'],
     pods: [...hot(90), ...extra('starting', 0)],
     notes: { cluster: { text: 'HPA scaling 3 → 8', tone: 'warn' } },
@@ -218,7 +219,7 @@ const SPIKE: Step[] = [
     dur: 1300,
     caption: 'Shoppers keep checking out, no slowdown',
     hop: ['cluster', 'users'],
-    payload: '200 OK · 190 ms',
+    sign: 'ok',
     payloadTone: 'ok',
     active: ['users'],
     notes: { users: { text: '10.5k req/s · 190 ms', tone: 'ok' } },
@@ -255,7 +256,7 @@ const ROLLBACK: Step[] = [
     dur: 1300,
     caption: 'Pipeline passes, image shop:v1.5 built',
     hop: ['terminal', 'ci'],
-    payload: 'push 9b2e77',
+    sign: 'commit',
     active: ['ci'],
     ci: { done: 6 },
     image: 'shop:v1.5',
@@ -266,7 +267,7 @@ const ROLLBACK: Step[] = [
     dur: 1300,
     caption: 'Canary: 1 new pod takes 10% of traffic',
     hop: ['ci', 'cluster'],
-    payload: 'deploy shop:v1.5',
+    sign: 'deploy',
     active: ['cluster'],
     pods: [...STABLE, pod('d4', 'v1.5')],
     split: [90, 10],
@@ -277,7 +278,7 @@ const ROLLBACK: Step[] = [
     dur: 1400,
     caption: 'Errors spike on the canary ✕',
     hop: ['cluster', 'monitor'],
-    payload: '500 errors ↑',
+    sign: 'alert',
     payloadTone: 'error',
     active: ['monitor'],
     pods: [...STABLE, pod('d4', 'v1.5', 'failing', 71)],
@@ -293,7 +294,7 @@ const ROLLBACK: Step[] = [
     dur: 1300,
     caption: 'Automatic rollback: canary removed',
     hop: ['monitor', 'cluster'],
-    payload: 'auto-rollback',
+    sign: 'undo',
     payloadTone: 'error',
     active: ['cluster'],
     pods: [...STABLE, pod('d4', 'v1.5', 'terminating', 0)],
@@ -305,7 +306,7 @@ const ROLLBACK: Step[] = [
     dur: 1300,
     caption: 'Errors back to normal within seconds',
     hop: ['cluster', 'users'],
-    payload: '200 OK',
+    sign: 'ok',
     payloadTone: 'ok',
     active: ['users'],
     pods: STABLE,

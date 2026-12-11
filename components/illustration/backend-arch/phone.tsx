@@ -9,15 +9,15 @@ import { PhoneFrame, Row, ScreenHeader } from '../shared/phone-frame';
 import type { PhoneView } from './scenarios';
 
 const CART = [
-  { name: 'Chicken Biryani', qty: 2, price: 398, thumb: 'from-orange-400 to-amber-700' },
+  { name: 'Chicken Biryani', qty: 2, price: 398, thumb: 'from-neutral-500 to-neutral-800' },
   { name: 'Boondi Raita', qty: 1, price: 40, thumb: 'from-stone-200 to-stone-400' },
-  { name: 'Gulab Jamun', qty: 2, price: 48, thumb: 'from-rose-400 to-red-800' },
+  { name: 'Gulab Jamun', qty: 2, price: 48, thumb: 'from-neutral-500 to-neutral-800' },
 ];
 
 const MENU = [
-  { name: 'Chicken Biryani', price: 199, veg: false, thumb: 'from-orange-400 to-amber-700' },
-  { name: 'Mutton Biryani', price: 289, veg: false, thumb: 'from-amber-500 to-red-800' },
-  { name: 'Veg Dum Biryani', price: 169, veg: true, thumb: 'from-yellow-300 to-lime-700' },
+  { name: 'Chicken Biryani', price: 199, veg: false, thumb: 'from-neutral-500 to-neutral-800' },
+  { name: 'Mutton Biryani', price: 289, veg: false, thumb: 'from-neutral-600 to-neutral-800' },
+  { name: 'Veg Dum Biryani', price: 169, veg: true, thumb: 'from-neutral-500 to-neutral-800' },
   { name: 'Boondi Raita', price: 40, veg: true, thumb: 'from-stone-200 to-stone-400' },
 ];
 
@@ -80,7 +80,7 @@ function CheckoutScreen({ placing }: { placing: boolean }) {
 
       <div className="mx-3 mt-2 flex flex-col gap-1 rounded-xl bg-white/[0.04] p-2 text-[8.5px] text-neutral-400">
         <Row l="Item total" r="₹486" />
-        <Row l="Delivery fee" r={<span className="font-semibold text-emerald-400">FREE</span>} />
+        <Row l="Delivery fee" r={<span className="font-semibold text-neutral-300">FREE</span>} />
         <Row
           className="mt-0.5 border-t border-dashed border-white/10 pt-1 text-[10px] font-bold text-white"
           l="To pay"
@@ -89,7 +89,7 @@ function CheckoutScreen({ placing }: { placing: boolean }) {
       </div>
 
       <div className="mx-3 mt-2 flex items-center gap-1.5 rounded-xl bg-white/[0.04] px-2 py-1.5">
-        <span className="rounded bg-emerald-500/15 px-1 py-px text-[7.5px] font-bold text-emerald-300">
+        <span className="rounded bg-white/[0.09] px-1 py-px text-[7.5px] font-bold text-neutral-200">
           UPI
         </span>
         <span className="text-[8.5px] text-neutral-400">Pay via ••••@okbank</span>
@@ -98,13 +98,6 @@ function CheckoutScreen({ placing }: { placing: boolean }) {
       <div className="flex-1" />
 
       <div className="relative mx-3 mb-3">
-        {!placing && (
-          <motion.span
-            className="absolute inset-0 rounded-xl border-2 border-orange-400"
-            animate={{ scale: [1, 1.08], opacity: [0.7, 0] }}
-            transition={{ repeat: Infinity, duration: 1.2, ease: 'easeOut' }}
-          />
-        )}
         <div
           className={cn(
             'relative flex h-9 items-center justify-center gap-1.5 rounded-xl text-[11px] font-bold text-black transition-colors',
@@ -205,11 +198,11 @@ function FailedScreen() {
 
       <div className="mt-3 flex w-full flex-col gap-1 rounded-xl bg-white/[0.04] p-2 text-left text-[8.5px] text-neutral-400">
         <Row l="Order #8812" r={<span className="font-semibold text-red-400">Cancelled</span>} />
-        <Row l="Amount charged" r={<span className="font-semibold text-emerald-400">₹0</span>} />
+        <Row l="Amount charged" r={<span className="font-semibold text-neutral-300">₹0</span>} />
       </div>
 
       <div className="flex-1" />
-      <div className="mb-3 flex h-9 w-full items-center justify-center rounded-xl border border-red-400/60 text-[11px] font-bold text-red-300">
+      <div className="mb-3 flex h-9 w-full items-center justify-center rounded-xl border border-white/40 text-[11px] font-bold text-neutral-200">
         Retry payment
       </div>
     </div>
@@ -245,8 +238,8 @@ function MenuScreen({ loading = false }: { loading?: boolean }) {
         </div>
       ) : (
         <div className="flex flex-col gap-2.5 px-3">
-          <div className="relative h-[70px] rounded-xl bg-linear-to-br from-orange-500/80 to-rose-700/70 p-2">
-            <div className="absolute top-1.5 right-1.5 rounded-full bg-black/55 px-1.5 py-0.5 font-mono text-[7px] font-semibold text-emerald-300">
+          <div className="relative h-[70px] rounded-xl bg-linear-to-br from-neutral-600/80 to-neutral-800/70 p-2">
+            <div className="absolute top-1.5 right-1.5 rounded-full bg-black/55 px-1.5 py-0.5 font-mono text-[7px] font-semibold text-neutral-200">
               ⚡ cache · 4 ms
             </div>
             <div className="absolute bottom-2 left-2">
@@ -293,7 +286,7 @@ function MenuScreen({ loading = false }: { loading?: boolean }) {
                 </div>
                 <div className="text-[8.5px] text-neutral-400">₹{item.price}</div>
               </div>
-              <span className="rounded-md border border-emerald-500/50 px-2 py-0.5 text-[8px] font-bold text-emerald-300">
+              <span className="rounded-md border border-white/40 px-2 py-0.5 text-[8px] font-bold text-neutral-200">
                 ADD
               </span>
             </motion.div>

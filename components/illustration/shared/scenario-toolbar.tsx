@@ -47,7 +47,7 @@ export default function ScenarioToolbar<T extends string>({
             onChange(o.id);
           }}
           className={cn(
-            'flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-black/50 px-3.5 text-xs font-medium text-neutral-400 backdrop-blur-md transition-colors duration-200 hover:bg-white/10 hover:text-neutral-200 focus-visible:outline-2 focus-visible:outline-orange-400',
+            'flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-black/50 px-3.5 text-xs font-medium text-neutral-400 backdrop-blur-md transition-colors duration-200 hover:bg-white/10 hover:text-neutral-200 focus-visible:outline-2 focus-visible:outline-neutral-400',
             dense && 'gap-1 px-3 text-[11.5px]',
             value === o.id && 'border-white/30 bg-white/15 text-white',
           )}

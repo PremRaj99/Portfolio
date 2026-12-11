@@ -17,18 +17,18 @@ const LANE_LABEL: Record<Lane, string> = {
 
 const SPAN_CLASS: Record<Tone, string> = {
   neutral: 'border-white/10 bg-white/[0.04] text-neutral-300',
-  ok: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200',
-  hit: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200',
-  warn: 'border-amber-400/40 bg-amber-400/10 text-amber-200',
-  error: 'border-red-400/50 bg-red-500/10 text-red-300',
+  ok: 'border-white/40 bg-white/[0.06] text-neutral-200',
+  hit: 'border-white/40 bg-white/[0.06] text-neutral-200',
+  warn: 'border-white/40 bg-white/[0.06] text-neutral-200',
+  error: 'border-white/40 bg-white/[0.06] text-neutral-200',
 };
 
 const BAR_CLASS: Record<Tone, string> = {
   neutral: 'bg-neutral-500',
-  ok: 'bg-emerald-400',
-  hit: 'bg-emerald-400',
-  warn: 'bg-amber-400',
-  error: 'bg-red-400',
+  ok: 'bg-neutral-300',
+  hit: 'bg-neutral-300',
+  warn: 'bg-neutral-300',
+  error: 'bg-neutral-300',
 };
 
 function lanesOf(spans: Span[]) {
@@ -68,7 +68,7 @@ export function Trace({
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
     >
       <div className="mb-2.5 flex items-center gap-2">
-        <span className="rounded-md bg-orange-500/10 px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider text-orange-300 uppercase">
+        <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider text-neutral-200 uppercase">
           Trace
         </span>
         <div className="relative h-[18px] min-w-0 flex-1 overflow-hidden">

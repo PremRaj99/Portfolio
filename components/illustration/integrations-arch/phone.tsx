@@ -126,7 +126,7 @@ function SeatsScreen({ seat }: { seat: SeatState }) {
         <span className="rounded-md border border-white/10 px-1.5 py-0.5 text-neutral-400">
           6:15 PM
         </span>
-        <span className="rounded-md border border-orange-400/70 bg-orange-400/10 px-1.5 py-0.5 text-orange-300">
+        <span className="rounded-md border border-white/40 bg-white/[0.06] px-1.5 py-0.5 text-neutral-200">
           9:30 PM
         </span>
         <span className="rounded-md border border-white/10 px-1.5 py-0.5 text-neutral-400">
@@ -138,7 +138,7 @@ function SeatsScreen({ seat }: { seat: SeatState }) {
         <path
           d="M8 14 Q80 0 152 14"
           fill="none"
-          stroke="#fb923c"
+          stroke="#a3a3a3"
           strokeOpacity="0.6"
           strokeWidth="2"
         />
@@ -201,13 +201,6 @@ function MySeat({ state }: { state: SeatState }) {
   if (state === 'taken') return <Seat taken />;
   return (
     <div className="relative">
-      {state === 'selected' && (
-        <motion.span
-          className={cn(seatShape, 'absolute inset-0 border-2 border-orange-400')}
-          animate={{ scale: [1, 1.6], opacity: [0.8, 0] }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: 'easeOut' }}
-        />
-      )}
       <motion.div
         initial={false}
         animate={{
@@ -271,16 +264,16 @@ function PaySheet({
               key={m}
               className={cn(
                 'flex items-center gap-1.5 rounded-lg px-2 py-1.5',
-                i === 0 ? 'bg-[#3395FF]/15 text-white' : 'bg-white/[0.04] text-neutral-400',
+                i === 0 ? 'bg-white/10 text-white' : 'bg-white/[0.04] text-neutral-400',
               )}
             >
               <span
                 className={cn(
                   'flex size-2.5 items-center justify-center rounded-full border',
-                  i === 0 ? 'border-[#3395FF]' : 'border-white/25',
+                  i === 0 ? 'border-white' : 'border-white/25',
                 )}
               >
-                {i === 0 && <span className="size-1 rounded-full bg-[#3395FF]" />}
+                {i === 0 && <span className="size-1 rounded-full bg-white" />}
               </span>
               {m}
             </div>
@@ -334,7 +327,7 @@ function ExpiredSheet() {
         Seat F7 was released for others. You were not charged.
       </div>
       <div className="w-full rounded-lg bg-white/[0.04] px-2 py-1.5 text-[8.5px] text-neutral-400">
-        <Row l="Amount charged" r={<span className="font-semibold text-emerald-400">₹0</span>} />
+        <Row l="Amount charged" r={<span className="font-semibold text-neutral-300">₹0</span>} />
       </div>
       <div className="flex h-8 w-full items-center justify-center rounded-xl border border-white/20 text-[10px] font-bold">
         Choose seats again
@@ -355,7 +348,7 @@ function TicketScreen({ provider }: { provider: Provider }) {
         transition={{ type: 'spring', stiffness: 220, damping: 20 }}
         className="mx-3 overflow-hidden rounded-2xl bg-[#1a1a1a]"
       >
-        <div className="h-[58px] bg-linear-to-br from-violet-600 to-rose-500 p-2">
+        <div className="h-[58px] bg-linear-to-br from-neutral-600 to-neutral-700 p-2">
           <div className="text-[13px] font-bold">Starfall</div>
           <div className="text-[8px] text-white/80">UA · 2h 14m · English</div>
         </div>

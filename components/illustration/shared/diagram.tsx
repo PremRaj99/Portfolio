@@ -1,6 +1,30 @@
 'use client';
 
 import { cn } from '@/utils/cn';
+import type { LucideIcon } from 'lucide-react';
+import {
+  Activity,
+  Bell,
+  Braces,
+  ChartColumn,
+  Check,
+  CreditCard,
+  Database,
+  GitCommitHorizontal,
+  Layers,
+  Lock,
+  Mail,
+  Package,
+  Radio,
+  Send,
+  TriangleAlert,
+  Undo2,
+  User,
+  Users,
+  Webhook,
+  X,
+  Zap,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { ReactNode } from 'react';
 
@@ -20,19 +44,19 @@ export type Tone = 'neutral' | 'ok' | 'warn' | 'error' | 'hit';
 export type Note = { text: string; tone?: Tone };
 
 export const TONE_TEXT: Record<Tone, string> = {
-  neutral: 'text-neutral-400',
-  ok: 'text-emerald-400',
-  warn: 'text-amber-300',
-  error: 'text-red-400',
-  hit: 'text-emerald-300',
+  neutral: 'text-neutral-500',
+  ok: 'text-neutral-300',
+  warn: 'text-neutral-300',
+  error: 'text-neutral-100',
+  hit: 'text-neutral-300',
 };
 
 export const TONE_HEX: Record<Tone, string> = {
-  neutral: '#a3a3a3',
-  ok: '#34d399',
-  warn: '#fcd34d',
-  error: '#f87171',
-  hit: '#6ee7b7',
+  neutral: '#525252',
+  ok: '#a3a3a3',
+  warn: '#d4d4d4',
+  error: '#f5f5f5',
+  hit: '#a3a3a3',
 };
 
 export function rgba(hex: string, alpha: number) {
@@ -78,13 +102,11 @@ export function Wires<Id extends string>({
   edges,
   size,
   hop,
-  color,
 }: {
   rects: Record<Id, Rect>;
   edges: [Id, Id][];
   size: StageSize;
   hop?: Id[];
-  color: string;
 }) {
   // Active edges, remembering which way the packet travels along each.
   const active = new Map<string, [Id, Id]>();
@@ -117,27 +139,24 @@ export function Wires<Id extends string>({
               y1={pa.y}
               x2={pb.x}
               y2={pb.y}
-              stroke="rgba(255,255,255,0.09)"
-              strokeWidth={1.5}
+              stroke="rgba(255,255,255,0.07)"
+              strokeWidth={1}
             />
             {dir && (
+              // The active wire fills in the direction of travel, under the packet.
               <motion.line
                 x1={from.x}
                 y1={from.y}
                 x2={to.x}
                 y2={to.y}
-                stroke={color}
-                strokeOpacity={0.75}
-                strokeWidth={2}
+                stroke="rgba(255,255,255,0.3)"
+                strokeWidth={1.25}
                 strokeLinecap="round"
-                strokeDasharray="5 9"
-                initial={{ strokeDashoffset: 0 }}
-                animate={{ strokeDashoffset: -28 }}
-                transition={{ duration: 0.6, repeat: Infinity, ease: 'linear' }}
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
               />
             )}
-            <circle cx={pa.x} cy={pa.y} r={2.5} fill="#404040" />
-            <circle cx={pb.x} cy={pb.y} r={2.5} fill="#404040" />
           </g>
         );
       })}
@@ -147,17 +166,64 @@ export function Wires<Id extends string>({
 
 // --- Packet travelling along a hop ---
 
+/** What a packet carries, shown as a small sign instead of text (the caption explains it). */
+export type PacketSign =
+  | 'request'
+  | 'data'
+  | 'database'
+  | 'cache'
+  | 'payment'
+  | 'ok'
+  | 'error'
+  | 'undo'
+  | 'event'
+  | 'notify'
+  | 'webhook'
+  | 'mail'
+  | 'analytics'
+  | 'lock'
+  | 'user'
+  | 'commit'
+  | 'deploy'
+  | 'metrics'
+  | 'traffic'
+  | 'alert'
+  | 'scale';
+
+const PACKET_ICON: Record<PacketSign, LucideIcon> = {
+  request: Send,
+  data: Braces,
+  database: Database,
+  cache: Zap,
+  payment: CreditCard,
+  ok: Check,
+  error: X,
+  undo: Undo2,
+  event: Radio,
+  notify: Bell,
+  webhook: Webhook,
+  mail: Mail,
+  analytics: ChartColumn,
+  lock: Lock,
+  user: User,
+  commit: GitCommitHorizontal,
+  deploy: Package,
+  metrics: Activity,
+  traffic: Users,
+  alert: TriangleAlert,
+  scale: Layers,
+};
+
 export function Packet({
   points,
   duration,
-  label,
-  color,
+  sign,
 }: {
   points: Point[];
   duration: number;
-  label: string;
-  color: string;
+  sign: PacketSign;
 }) {
+  const Icon = PACKET_ICON[sign];
   const dists = [0];
   for (let i = 1; i < points.length; i++) {
     dists.push(
@@ -179,14 +245,8 @@ export function Packet({
         opacity: { duration: 0.15 },
       }}
     >
-      <div className="-translate-x-1/2 -translate-y-1/2">
-        <div
-          className="flex items-center gap-1.5 rounded-full border bg-[#0a0a0a] px-2 py-[3px] font-mono text-[10.5px] font-semibold whitespace-nowrap"
-          style={{ borderColor: color, color, boxShadow: `0 0 18px ${color}55` }}
-        >
-          <span className="size-1.5 rounded-full" style={{ backgroundColor: color }} />
-          {label}
-        </div>
+      <div className="flex size-[22px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0a0a0a] text-neutral-200">
+        <Icon className="size-3" strokeWidth={2.25} />
       </div>
     </motion.div>
   );
@@ -204,14 +264,14 @@ export type NodeMeta = {
 
 export function NodeFrame({
   rect,
-  color,
   active,
   dimmed,
   className,
   children,
 }: {
   rect: Rect;
-  color: string;
+  /** Kept for callers; cards are neutral, so it isn't drawn. */
+  color?: string;
   active: boolean;
   dimmed?: boolean;
   className?: string;
@@ -223,10 +283,7 @@ export function NodeFrame({
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
       initial={false}
       animate={{
-        borderColor: active ? rgba(color, 0.7) : 'rgba(255, 255, 255, 0.08)',
-        boxShadow: active
-          ? `0 0 0 1px ${rgba(color, 0.3)}, 0 0 28px ${rgba(color, 0.22)}`
-          : '0 0 0 0px rgba(0, 0, 0, 0), 0 0 0px rgba(0, 0, 0, 0)',
+        borderColor: active ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0.08)',
         opacity: dimmed ? 0.45 : 1,
       }}
       transition={{ duration: 0.35 }}
@@ -236,18 +293,16 @@ export function NodeFrame({
   );
 }
 
-export function StatusDot({ tone, active }: { tone: Tone; active: boolean }) {
-  const color = tone === 'neutral' ? '#525252' : TONE_HEX[tone];
+/** A small, steady status light; the card's brighter border shows which one is active. */
+export function StatusDot({ tone }: { tone: Tone; active?: boolean }) {
+  const color = TONE_HEX[tone];
   return (
-    <span className="relative flex size-2 shrink-0">
-      {active && (
-        <span
-          className="absolute inset-0 animate-ping rounded-full opacity-70"
-          style={{ backgroundColor: color }}
-        />
-      )}
-      <span className="relative size-2 rounded-full" style={{ backgroundColor: color }} />
-    </span>
+    <motion.span
+      className="size-1.5 shrink-0 rounded-full"
+      initial={false}
+      animate={{ backgroundColor: color }}
+      transition={{ duration: 0.3 }}
+    />
   );
 }
 
@@ -364,17 +419,17 @@ export function CaptionBox({
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
     >
       <div className="flex items-center gap-1.5">
-        <span className="text-orange-300">{icon}</span>
-        <span className="font-mono text-[9.5px] font-bold tracking-wider text-orange-300 uppercase">
+        <span className="text-neutral-200">{icon}</span>
+        <span className="font-mono text-[9.5px] font-bold tracking-wider text-neutral-200 uppercase">
           {label}
         </span>
-        <div className="ml-auto flex gap-[3px]">
-          {Array.from({ length: steps }).map((_, i) => (
-            <span
-              key={i}
-              className={cn('size-[4px] rounded-full', i <= step ? 'bg-orange-300' : 'bg-white/15')}
-            />
-          ))}
+        <div className="ml-auto h-[2px] w-12 overflow-hidden rounded-full bg-white/10">
+          <motion.div
+            className="h-full rounded-full bg-neutral-300/80"
+            initial={false}
+            animate={{ width: `${((step + 1) / steps) * 100}%` }}
+            transition={{ duration: 0.3 }}
+          />
         </div>
       </div>
       <div className={cn('relative mt-1 overflow-hidden', large ? 'h-[34px]' : 'h-[16px]')}>
